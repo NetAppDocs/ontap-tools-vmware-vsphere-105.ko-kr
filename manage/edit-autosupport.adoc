@@ -1,0 +1,49 @@
+---
+permalink: manage/edit-autosupport.html 
+sidebar: sidebar 
+keywords:  
+summary: ONTAP tools for VMware vSphere를 처음 구성할 때 AutoSupport는 기본적으로 활성화됩니다. 활성화 후 24시간 후에 기술 지원팀에 메시지를 보냅니다. 
+---
+= ONTAP 도구 AutoSupport 설정 편집
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+ONTAP tools for VMware vSphere를 처음 구성할 때 AutoSupport는 기본적으로 활성화됩니다. 활성화 후 24시간 후에 기술 지원팀에 메시지를 보냅니다.
+
+
+
+[[disable-autosupport]]
+== AutoSupport 비활성화
+
+AutoSupport를 비활성화하면 사전 예방적 지원 및 모니터링을 더 이상 받지 못하게 됩니다.
+
+
+NOTE: AutoSupport 기능은 문제 감지 및 해결 속도를 높여주므로 활성화 상태로 유지하는 것이 좋습니다. AutoSupport이 비활성화된 경우에도 시스템은 정보를 계속 수집하여 로컬에 저장하지만, 네트워크를 통해 보고서를 전송하지는 않습니다.
+
+.단계
+. 웹 브라우저에서 ONTAP tools Manager를 실행합니다. `\https://<ONTAPtoolsIP>:8443/virtualization/ui/`
+. 배포 중에 제공한 ONTAP tools for VMware vSphere 관리자 자격 증명으로 로그인하십시오.
+. *설정* > *원격 측정* > *편집* 옵션을 선택합니다.
+. *AutoSupport* 옵션의 선택을 해제하고 변경 사항을 저장합니다.
+
+
+
+
+[[update-autosupport-proxy-url]]
+== AutoSupport 프록시 URL 업데이트
+
+AutoSupport 프록시 URL을 업데이트하여 AutoSupport 기능이 안전한 데이터 전송을 위해 프록시 서버를 통해 데이터를 라우팅하도록 하십시오.
+
+.단계
+. 웹 브라우저에서 ONTAP tools Manager를 실행합니다. `\https://<ONTAPtoolsIP>:8443/virtualization/ui/`
+. 배포 중에 제공한 ONTAP tools for VMware vSphere 관리자 자격 증명으로 로그인하십시오.
+. 사이드바에서 *설정*을 선택합니다.
+. *설정* > *원격 측정* > *편집* 옵션을 선택합니다.
+. 유효한 *프록시 URL*을 입력하고 변경 사항을 저장하세요.
++
+AutoSupport를 비활성화하면 프록시 URL도 비활성화됩니다.
+
+

@@ -1,0 +1,16 @@
+---
+section: deploy
+title: ONTAP tools for VMware vSphere 배포
+entries:
+- title: ONTAP tools for VMware vSphere 빠른 시작
+  url: "/deploy/quick-start.html"
+- title: 고가용성(HA) 배포 워크플로
+  url: "/deploy/ha-workflow.html"
+- title: ONTAP tools 요구 사항 및 구성 제한 사항
+  url: "/deploy/prerequisites.html"
+- title: 시작하기 전에
+  url: "/deploy/pre-deploy-checks.html"
+- title: ONTAP tools for VMware vSphere 배포
+  url: "/deploy/ontap-tools-deployment.html"
+- title: 배포 오류 해결
+  url: "/deploy/deployment-error-codes.html"

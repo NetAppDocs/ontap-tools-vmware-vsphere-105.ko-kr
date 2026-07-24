@@ -1,0 +1,55 @@
+---
+permalink: manage/recover-backup.html 
+sidebar: sidebar 
+keywords:  
+summary: ONTAP tools for VMware vSphere 10.3부터는 어플라이언스가 동적 스토리지 프로비저너를 사용하므로 RPO를 0으로 만들 수는 없습니다. 하지만 거의 0에 가까운 RPO를 달성할 수는 있습니다. 
+---
+= ONTAP tools 설정 복구
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+ONTAP tools for VMware vSphere 10.5부터 백업 기능이 기본적으로 활성화되어 있습니다.
+
+ONTAP tools for VMware vSphere 가상 머신을 배포하는 데이터 저장소에 백업 파일이 저장됩니다. ONTAP tools의 IP 주소(점은 밑줄로 대체되고 _OTV_backup_ 접미사가 붙음)로 이름이 지정된 폴더에는 가장 최근의 백업 파일 두 개(_OTV_backup_1.tar.enc_ 및 _OTV_backup_2.tar.enc_)와 최신 백업 이름이 포함된 정보 파일(_OTV_backup_info.txt_)이 저장됩니다.
+
+새 가상 머신이 동일한 ONTAP tools IP 주소를 사용하고 활성화된 서비스, 노드 크기 및 HA 모드를 포함하여 초기 시스템 구성과 일치하는지 확인하십시오.
+
+.단계
+. 원래 가상 머신의 데이터 저장소에서 백업 파일을 로컬 시스템으로 다운로드하십시오.
++
+.. 저장소 섹션으로 이동하여 가상 머신의 백업 파일이 포함된 데이터 저장소를 선택하십시오.
+.. *파일* 섹션을 선택합니다.
+.. 필요한 백업 디렉토리를 다운로드하십시오.
+
+
+. 기존 가상 머신의 전원을 끄십시오. 그런 다음, 원래 배포에 사용했던 것과 동일한 OVA 파일을 사용하여 새 가상 머신을 배포하십시오.
+. vCenter 서버에서 유지 관리 콘솔을 엽니다.
+. 유지보수 사용자로 로그인합니다.
+. Enter `4`를 입력하여 *지원 및 진단*을 선택합니다.
+.  `2`를 입력하여 *원격 진단 액세스 활성화* 옵션을 선택하고 진단 액세스에 사용할 새 암호를 생성하십시오.
+. 다운로드한 디렉토리에서 백업 파일을 선택하십시오. 최신 백업을 확인하려면 _OTV_backup_info.txt_ 파일을 참조하십시오.
+. 다음 명령어를 사용하여 백업 파일을 새 가상 머신으로 전송하십시오. 메시지가 나타나면 진단 암호를 입력하십시오.
++
+[listing]
+----
+scp <OTV_backup_X.tar.enc> diag@<node_ip>:/home/diag/system_recovery.tar.enc
+----
++
+
+NOTE: 명령에 언급된 대상 경로와 파일 이름(/home/diag/system_recovery.tar.enc)을 변경하지 마십시오.
+
+. 백업 파일 전송이 완료되면 진단 셸에 로그인하여 다음 명령을 실행하십시오.
++
+[listing]
+----
+sudo perl /home/maint/scripts/post-deploy-upgrade.pl -recovery
+----
++
+로그는 _/var/log/post-deploy-upgrade.log_ 파일에 기록됩니다.
+
+
+
+복구가 완료되면 ONTAP tools가 서비스와 vCenter 개체를 복원합니다.

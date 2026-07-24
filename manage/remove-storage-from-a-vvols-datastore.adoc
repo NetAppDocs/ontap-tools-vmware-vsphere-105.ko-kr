@@ -1,0 +1,33 @@
+---
+permalink: manage/remove-storage-from-a-vvols-datastore.html 
+sidebar: sidebar 
+keywords: Remove vVol datastore 
+summary: 데이터 저장소 삭제 작업은 선택한 데이터 저장소에 vVols이 없을 때 해당 데이터 저장소를 삭제합니다. 
+---
+= ONTAP tools에서 vVols 데이터스토어 축소
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+이 페이지에서는 vVols 데이터스토어에서 볼륨을 제거하는 방법을 설명합니다.
+
+vCenter Server의 ONTAP tools에서 관리하는 모든 vVols 데이터 저장소에서 '데이터 저장소에서 스토리지 제거' 작업을 사용하십시오.
+
+vVols이 포함된 볼륨에서는 스토리지를 제거할 수 없습니다. 이러한 볼륨에 대해서는 제거 옵션이 비활성화됩니다. 데이터스토어에서 볼륨을 제거할 때 ONTAP 스토리지에서 선택한 볼륨을 삭제하는 옵션도 사용할 수 있습니다.
+
+
+NOTE: vVols 데이터스토어 축소 작업은 ASA r2 시스템 기반 vVols 데이터스토어에서 지원되지 않습니다.
+
+.단계
+. vSphere Client 홈 페이지에서 *호스트 및 클러스터*를 선택합니다.
+. 탐색 창에서 데이터 저장소가 포함된 데이터 센터를 선택합니다.
+. vVol 데이터스토어를 마우스 오른쪽 버튼으로 클릭하고 *NetApp ONTAP tools* > *데이터스토어에서 스토리지 제거*를 선택합니다.
+. vVols이 없는 볼륨을 선택하고 *제거*를 선택합니다.
++
+
+NOTE: vVols가 위치한 볼륨을 선택하는 옵션이 비활성화되었습니다.
+
+. *저장소 제거* 팝업 창에서 *ONTAP 클러스터에서 볼륨 삭제* 확인란을 선택하여 데이터 저장소와 ONTAP 저장소에서 볼륨을 삭제한 다음 *삭제*를 선택합니다.
+

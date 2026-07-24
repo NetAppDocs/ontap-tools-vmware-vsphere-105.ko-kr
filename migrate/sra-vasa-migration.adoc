@@ -1,0 +1,268 @@
+---
+permalink: migrate/sra-vasa-migration.html 
+sidebar: sidebar 
+keywords: migrate 
+summary: 스토리지 데이터를 마이그레이션할 때 스토리지 백엔드는 REST API를 사용하여 수동으로 온보딩됩니다. VASA 공급자 데이터를 마이그레이션할 때는 기존 Derby 데이터베이스에서 데이터를 내보내 MongoDB 데이터베이스로 가져옵니다. 
+---
+= VASA Provider를 마이그레이션하고 ONTAP tools에서 SRA를 업데이트합니다.
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+이 섹션의 단계에 따라 VASA Provider를 ONTAP tools for VMware vSphere 9.xx에서 ONTAP tools for VMware vSphere 10.5로 마이그레이션하고 VMware Live Site Recovery 어플라이언스의 Storage Replication Adapter(SRA)를 업데이트하십시오.
+
+
+
+[[steps-to-migrate-the-vasa-provider]]
+== VASA Provider 마이그레이션 단계
+
+. 기존 ONTAP tools for VMware vSphere에서 Derby PORT 1527을 활성화하려면 루트 사용자를 활성화하고 SSH를 통해 CLI에 로그인하십시오. 그런 다음 다음 명령을 실행하십시오.
++
+[listing]
+----
+iptables -I INPUT 1 -p tcp --dport 1527 -j ACCEPT
+----
+. VMware vSphere용 ONTAP tools 10.5 OVA를 배포합니다.
+. 마이그레이션할 vCenter Server 인스턴스를 ONTAP tools for VMware vSphere 10.5 릴리스에 추가하십시오. 자세한 내용은 link:../configure/add-vcenter.html["vCenter Server 인스턴스 추가"]을 참조하십시오.
+. link:../manage/enable-services.html["VASA Provider 활성화"] ONTAP tools for VMware vSphere 10.5의 서비스입니다.
+. vCenter 서버 API를 사용하여 ONTAP 도구 플러그인의 스토리지 백엔드를 로컬로 온보딩합니다. 자세한 내용은 link:../configure/add-storage-backend.html["vSphere 클라이언트 인터페이스를 사용하여 스토리지 백엔드 추가"]을 참조하십시오.
+. REST API 요청을 인증하기 위한 액세스 토큰을 획득하십시오. 다음 예제를 참조하여 변수 값을 사용자 환경에 맞게 변경하십시오.
++
+[source, curl]
+----
+curl --request POST \
+  --location "https://$FQDN_IP_PORT/virtualization/api/v1/auth/vcenter-login" \
+  --header "Content-Type: application/json" \
+  --header "Accept: */*" \
+  -d '{"username": "$MYUSER", "password": "$MYPASSWORD", "vcenter hostname": "$MYVCENTER"}'
+----
++
+응답에 포함된 액세스 토큰을 복사하여 저장하십시오.
+
+. 마이그레이션을 위해 Swagger 또는 Postman에서 다음 API를 실행하십시오.
++
+[listing]
+----
+curl -X POST `\https://xx.xx.xx.xx:8443/virtualization/api/v1/vcenters/{vcguid}/migration-jobs`
+----
++
+다음 URL을 통해 Swagger에 액세스할 수 있습니다:  `\https://$FQDN_IP_PORT/`, 예를 들어:  `\https://10.67.25.33:8443/`.
+
++
+[]
+====
+*HTTP 메서드 및 엔드포인트*
+
+이 REST API 호출은 다음 메서드와 엔드포인트를 사용합니다.
+
+|===
+
+
+| *HTTP 방식* | *경로* 
+
+
+| POST | /api/v1 
+|===
+*처리 유형*
+
+비동기
+
+*Curl 예시*
+
+[listing]
+----
+curl -X POST 'https://<OTV-NG-IP>:8443/virtualization/api/v1/vcenters/<vcguid>/migration-jobs' \
+  --header 'x-auth: <auth_token>' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "otv_ip": "xx.xx.xx.xx",
+    "vasa_provider_credentials": {
+      "username": "xxxxx",
+      "password": "******"
+    },
+    "database_password": "******"
+  }'
+----
+다른 릴리스 마이그레이션을 위한 요청 본문:
+
+[listing]
+----
+{
+  "otv_ip": "xx.xx.xx.xx",
+  "vasa_provider_credentials": {
+    "username": "xxxxx",
+    "password": "*******"
+  }
+}
+----
+*JSON 출력 예시*
+
+시스템에서 작업 객체가 반환됩니다. 다음 단계에서 사용할 작업 식별자를 저장하십시오.
+
+[listing]
+----
+{
+  "id": 123,
+  "migration_id": "d50073ce-35b4-4c51-9d2e-4ce66f802c35",
+  "status": "running"
+}
+----
+====
+. Swagger에서 상태를 확인하려면 다음 URI를 사용하십시오.
++
+[listing]
+----
+curl `\https://xx.xx.xx.xxx:8443/virtualization/api/jobmanager/v2/jobs/<JobId>?includeSubJobsAndTasks=true`
+----
++
+이전 단계에서 마이그레이션 작업으로부터 반환된 'id' 값을 사용하십시오. 작업이 완료되면 작업 응답에서 마이그레이션 보고서를 검토하십시오.
+
+. VASA Provider를 ONTAP tools for VMware vSphere에 등록합니다. 지침은 link:../configure/registration-process.html["VASA Provider 등록"]을 참조하십시오.
+. VASA Provider 등록을 확인하십시오:
++
+.. vSphere Client에서 vCenter Server로 이동합니다.
+.. *구성* > *스토리지 공급자*를 선택합니다.
+.. 이전 단계에서 등록한 VASA Provider가 온라인 상태인지 확인하십시오.
+
+
+. 다음 단계를 사용하여 VMware vSphere 스토리지 공급자 9.10/9.11/9.12/9.13 VASA Provider 서비스에 대한 ONTAP tools for VMware vSphere를 중지하십시오.
++
+.. ONTAP tools 9.x에서 웹 콘솔을 엽니다.
+.. 유지보수 콘솔에 액세스합니다.
+..  `1`를 눌러 *애플리케이션 구성* 메뉴를 선택하십시오.
+..  `5`을 입력하여 VASA Provider 및 SRA 서비스를 중지하십시오.
+.. vSphere Client에서 vCenter Server로 이동한 다음 *Configure* > *Storage Providers*를 선택합니다.
+.. ONTAP tools 9.x용 오프라인 VASA Provider를 선택하고 *Remove*를 선택합니다.
++
+기존 VASA Provider가 중지되면 vCenter Server가 ONTAP tools for VMware vSphere로 페일오버됩니다. 모든 데이터스토어와 VM은 ONTAP tools for VMware vSphere에서 액세스 가능하며 제공됩니다.
+
+
+
+. 마이그레이션된 NFS 및 VMFS 데이터스토어는 데이터스토어 검색 작업(최대 30분 소요)이 완료된 후 ONTAP tools for VMware vSphere 10.5에 나타납니다. 개요 페이지에서 데이터스토어의 표시 여부를 확인하십시오.
+. Swagger 또는 Postman에서 다음 API를 사용하여 패치 마이그레이션을 수행하십시오.
++
+[]
+====
+*HTTP 메서드 및 엔드포인트*
+
+이 REST API 호출은 다음 메서드와 엔드포인트를 사용합니다.
+
+|===
+
+
+| *HTTP 방식* | *경로* 
+
+
+| PATCH | /api/v1 
+|===
+*처리 유형*
+
+비동기
+
+Swagger에서 다음 URI를 사용하십시오.
+
+[listing]
+----
+curl  -X PATCH  `\https://xx.xx.xx.xx:8443/virtualization/api/v1/vcenters/<vcenter_id>/migration-jobs/<migration_id>`
+----
+*HTTP 메서드 및 엔드포인트*
+
+이 REST API 호출은 다음 메서드와 엔드포인트를 사용합니다.
+
+|===
+
+
+| *HTTP 방식* | *경로* 
+
+
+| PATCH | /api/v1 
+|===
+*처리 유형*
+
+비동기
+
+Swagger에서 다음 URI를 사용하십시오.
+
+[listing]
+----
+curl  -X PATCH  `\https://xx.xx.xx.xx:8443/virtualization/api/v1/vcenters/<vcenter_id>/migration-jobs/<migration_id>`
+----
+*Curl 예시*
+
+[listing]
+----
+curl  -X PATCH  `\https://xx.xx.xx.xx:8443/virtualization/api/v1/vcenters/56d373bd-4163-44f9-a872-9adabb008ca9/migration-jobs/d50073ce-35b4-4c51-9d2e-4ce66f802c35`
+----
+*JSON 출력 예시*
+
+[listing]
+----
+{
+  "id": 123,
+  "migration_id": "d50073ce-35b4-4c51-9d2e-4ce66f802c35",
+  "status": "running"
+}
+----
+====
++
+
+NOTE: 7단계에서 반환된 'migration_id' 값을 PATCH API 호출에서 <migration_id>로 사용합니다. 패치 작업의 경우 요청 본문은 비어 있습니다.
+
++
+
+NOTE: UUID는 post-migrate API에 대한 응답으로 반환되는 마이그레이션 UUID입니다.
+
+
+
+패치 마이그레이션 API를 실행한 후 모든 VM이 스토리지 정책을 준수합니다.
+
+.다음 단계
+마이그레이션을 완료하고 ONTAP tools 10.5를 vCenter Server에 등록한 후 다음 단계를 따르십시오.
+
+* *검색*이 완료될 때까지 기다리면 시스템이 모든 호스트의 인증서를 자동으로 갱신합니다.
+* 데이터 저장소 및 가상 머신 작업을 시작하기 전에 잠시 기다리십시오. 대기 시간은 호스트, 데이터 저장소 및 가상 머신 수에 따라 달라집니다. 기다리지 않고 작업을 시작하면 간헐적인 오류가 발생할 수 있습니다.
+
+
+업그레이드 후 가상 머신의 규정 준수 상태가 최신 상태가 아닌 경우 다음 단계를 사용하여 스토리지 정책을 다시 적용하십시오.
+
+. 데이터 저장소로 이동하여 *요약* > *VM 스토리지 정책*을 선택합니다.
+. 시스템에서 *VM 스토리지 정책 준수* 상태가 *최신 상태가 아님*으로 표시됩니다.
+. 스토리지 VM 정책과 해당 VM을 선택합니다.
+. *적용*을 선택합니다.
+. *VM 스토리지 정책 준수* 항목의 준수 상태가 준수로 표시됩니다.
+
+
+.관련 정보
+* link:../concepts/rbac-learn-about.html["ONTAP tools for VMware vSphere 10 RBAC에 대해 알아보기"]
+* link:../upgrade/upgrade-ontap-tools.html["VMware vSphere 10.x용 ONTAP tools에서 10.5으로 업그레이드"]
+
+
+
+
+[[steps-to-update-the-storage-replication-adapter-sra]]
+== 스토리지 복제 어댑터(SRA) 업데이트 단계
+
+.시작하기 전에
+복구 계획에서 보호 사이트는 현재 VM이 실행 중인 위치를 나타내고, 복구 사이트는 VM이 복구될 위치를 나타냅니다. VMware Live Site Recovery 어플라이언스 인터페이스는 보호 사이트와 복구 사이트에 대한 세부 정보와 함께 복구 계획의 상태를 표시합니다. 복구 계획에서 CLEANUP 및 REPROTECT 버튼은 비활성화되어 있고 TEST 및 RUN 버튼은 활성화된 상태입니다. 이는 해당 사이트가 데이터 복구를 위해 준비되었음을 나타냅니다. SRA를 마이그레이션하기 전에 한 사이트는 보호 상태이고 다른 사이트는 복구 상태인지 확인하십시오.
+
+
+NOTE: 페일오버가 완료되었지만 재보호가 보류 중인 경우 마이그레이션을 시작하지 마십시오. 마이그레이션을 진행하기 전에 재보호 프로세스가 완료되었는지 확인하십시오. 테스트 페일오버가 진행 중인 경우 테스트 페일오버를 정리하고 마이그레이션을 시작하십시오.
+
+. VMware Site Recovery에서 VMware vSphere 9.xx용 ONTAP tools SRA 어댑터를 삭제하려면 다음 단계를 따르십시오.
+. VMware Live Site Recovery 구성 관리 페이지로 이동합니다.
++
+.. *Storage Replication Adapter* 섹션으로 이동하세요.
+.. 줄임표 메뉴에서 *구성 재설정*을 선택합니다.
+.. 줄임표 메뉴에서 *삭제*를 선택합니다.
+
+
+. 보호 사이트와 복구 사이트 모두에서 다음 단계를 수행하십시오.
++
+.. link:../manage/enable-services.html["ONTAP tools for VMware vSphere 서비스 활성화"]
+.. link:../protect/configure-on-srm-appliance.html["VMware Live Site Recovery 어플라이언스에서 SRA 구성"]의 단계에 따라 VMware vSphere 10.5 SRA 어댑터용 ONTAP tools for VMware vSphere를 구성하십시오.
+.. VMware Live Site Recovery 인터페이스에서 *어레이 검색* 및 *장치 검색*을 실행합니다. 마이그레이션 전과 같이 장치가 표시되는지 확인합니다.
+
+
+

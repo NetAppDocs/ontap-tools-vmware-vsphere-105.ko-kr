@@ -1,0 +1,22 @@
+---
+permalink: configure/associate-storage-backend.html 
+sidebar: sidebar 
+keywords:  
+summary: 스토리지 백엔드를 vCenter Server와 연결하여 스토리지 백엔드와 온보딩된 vCenter Server 인스턴스 간의 매핑을 전역적으로 생성합니다. 
+---
+= ONTAP 도구에서 스토리지 백엔드를 vCenter Server 인스턴스에 연결합니다
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+vCenter Server 인스턴스와 스토리지 백엔드를 연결하여 모든 vCenter Server 인스턴스에서 액세스할 수 있도록 하십시오. MetroCluster 구성의 경우, 스토리지 백엔드 클러스터를 연결할 때 해당 피어 클러스터도 vCenter Server와 연결해야 합니다.
+
+.단계
+. 웹 브라우저에서 ONTAP tools Manager를 실행합니다. `\https://<ONTAPtoolsIP>:8443/virtualization/ui/`
+. 배포 중에 제공한 ONTAP tools for VMware vSphere 관리자 자격 증명으로 로그인하십시오.
+. 사이드바에서 vCenter를 선택합니다.
+. 스토리지 백엔드에 연결하려는 vCenter Server 인스턴스 옆에 있는 세로 점 세 개(…)를 선택합니다.
+. 드롭다운 메뉴에서 선택한 vCenter Server 인스턴스와 연결할 스토리지 백엔드를 선택합니다.
+

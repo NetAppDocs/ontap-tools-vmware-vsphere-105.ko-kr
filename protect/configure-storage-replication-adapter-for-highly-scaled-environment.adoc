@@ -1,0 +1,70 @@
+---
+permalink: protect/configure-storage-replication-adapter-for-highly-scaled-environment.html 
+sidebar: sidebar 
+keywords:  
+summary: '대규모 환경에서 최적의 성능을 발휘하려면 스토리지 복제 어댑터(SRA)에 권장되는 설정에 따라 스토리지 시간 초과 간격을 구성해야 합니다.' 
+---
+= 확장성이 높은 환경을 위해 ONTAP tools에서 SRA를 구성합니다
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+대규모 환경에서 최적의 성능을 발휘하려면 스토리지 복제 어댑터(SRA)에 권장되는 설정에 따라 스토리지 시간 초과 간격을 구성해야 합니다.
+
+
+
+[[storage-provider-settings]]
+== 스토리지 공급자 설정
+
+확장된 환경을 위한 VMware Live Site Recovery의 시간 초과 값은 다음과 같이 설정해야 합니다.
+
+|===
+
+
+| *고급 설정* | *타임아웃 값* 
+
+
+ a| 
+`StorageProvider.resignatureTimeout`
+ a| 
+설정값을 900초에서 12000초로 늘립니다.
+
+
+
+ a| 
+`storageProvider.hostRescanDelaySec`
+ a| 
+60
+
+
+
+ a| 
+`storageProvider.hostRescanRepeatCnt`
+ a| 
+20
+
+
+
+ a| 
+`storageProvider.hostRescanTimeoutSec`
+ a| 
+높은 값을 설정합니다(예: 99999).
+
+|===
+해당  `StorageProvider.autoResignatureMode` 옵션도 활성화해야 합니다.
+
+스토리지 공급자 설정 수정에 대한 자세한 내용은 https://techdocs.broadcom.com/us/en/vmware-cis/live-recovery/live-site-recovery/9-0/how-do-i-protect-my-environment/advanced-srm-configuration/reconfigure-srm-settings/change-storage-provider-settings.html["스토리지 공급자 설정 변경"]를 참조하십시오.
+
+
+
+[[storage-settings]]
+== 스토리지 설정
+
+타임아웃이 발생하면  `storage.commandTimeout` 및  `storage.maxConcurrentCommandCnt`의 값을 더 높은 값으로 늘리십시오.
+
+
+NOTE: 지정된 타임아웃 간격은 최대값입니다. 최대 타임아웃 시간이 될 때까지 기다릴 필요는 없습니다. 대부분의 명령은 설정된 최대 타임아웃 간격 내에 완료됩니다.
+
+SAN Provider 설정 수정에 대한 자세한 내용은 https://techdocs.broadcom.com/us/en/vmware-cis/live-recovery/live-site-recovery/9-0/how-do-i-protect-my-environment/advanced-srm-configuration/reconfigure-srm-settings/change-storage-settings.html["스토리지 설정 변경"]를 참조하십시오.

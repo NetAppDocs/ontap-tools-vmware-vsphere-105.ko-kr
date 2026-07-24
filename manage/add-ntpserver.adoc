@@ -1,0 +1,24 @@
+---
+permalink: manage/add-ntpserver.html 
+sidebar: sidebar 
+keywords:  
+summary: ONTAP tools 어플라이언스의 시간 클록을 동기화하려면 NTP 서버 정보를 입력하십시오. 
+---
+= ONTAP tools에 NTP 서버 추가
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+ONTAP tools 어플라이언스의 시간 클록을 동기화하려면 NTP 서버 정보를 입력하십시오.
+
+.단계
+. 웹 브라우저에서 ONTAP tools Manager를 실행합니다. `\https://<ONTAPtoolsIP>:8443/virtualization/ui/`
+. 배포 중에 제공한 ONTAP tools for VMware vSphere 관리자 자격 증명으로 로그인하십시오.
+. *설정* > *NTP 서버* > *편집* 옵션을 선택합니다.
+. 쉼표로 구분된 정규화된 도메인 이름(FQDN), IPv4 또는 IPv6 주소를 입력하십시오.
++
+화면을 새로 고쳐 업데이트된 값을 확인하십시오.
+
+

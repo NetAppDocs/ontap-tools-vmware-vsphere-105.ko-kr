@@ -1,0 +1,33 @@
+---
+sidebar: sidebar 
+permalink: automation/api-reference.html 
+keywords: ontap tools for vmware vsphere rest api reference, api reference 
+summary: ONTAP tools for VMware vSphere 10 REST API 참조에는 모든 API 호출에 대한 세부 정보가 포함되어 있습니다. 이 참조는 자동화 애플리케이션 개발 시 유용합니다. 
+---
+= ONTAP tools REST API 참조
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ../media/
+
+
+[role="lead"]
+ONTAP tools for VMware vSphere 10 REST API 참조에는 모든 API 호출에 대한 세부 정보가 포함되어 있습니다. 이 참조는 자동화 애플리케이션 개발 시 유용합니다.
+
+Swagger 사용자 인터페이스를 통해 ONTAP tools for VMware vSphere 10 REST API 설명서에 온라인으로 액세스할 수 있습니다. ONTAP tools for VMware vSphere 10 게이트웨이 서비스의 IP 주소 또는 FQDN과 포트 번호가 필요합니다.
+
+.단계
+. 다음 URL을 브라우저에 입력하고 변수에 해당하는 IP 주소와 포트 조합을 대체한 후 *Enter* 키를 누르십시오.
++
+`\https://$FQDN_IP_PORT/`
+
++
+*예*
+
++
+`\https://10.61.25.33:8443/`
+
+. 개별 API 호출의 예시를 보려면 아래로 스크롤하여 *vCenters* 카테고리를 찾고 엔드포인트 옆에 있는 *GET*을 선택하십시오. `/virtualization/api/v1/vcenters`
+

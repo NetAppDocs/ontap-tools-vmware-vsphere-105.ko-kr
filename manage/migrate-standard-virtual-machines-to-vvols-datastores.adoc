@@ -1,0 +1,27 @@
+---
+permalink: manage/migrate-standard-virtual-machines-to-vvols-datastores.html 
+sidebar: sidebar 
+keywords: Migrate NFS and VMFS virtual machines 
+summary: 'NFS 및 VMFS 데이터스토어에서 가상 볼륨(vVols) 데이터스토어로 가상 머신을 마이그레이션하면 정책 기반 VM 관리 및 기타 vVols 기능을 활용할 수 있습니다. vVols 데이터스토어를 사용하면 증가하는 워크로드 요구 사항을 충족할 수 있습니다.' 
+---
+= ONTAP tools에서 가상 머신을 vVols 데이터 저장소로 마이그레이션합니다
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+NFS 및 VMFS 데이터스토어에서 Virtual Volumes(vVols) 데이터스토어로 가상 머신을 마이그레이션하면 정책 기반 VM 관리 및 기타 vVols 기능을 활용할 수 있습니다. vVols 데이터스토어를 사용하면 증가하는 워크로드 요구 사항을 충족할 수 있습니다.
+
+.시작하기 전에
+마이그레이션할 가상 머신에서 VASA Provider가 실행 중이지 않은지 확인하십시오. VASA Provider가 실행 중인 가상 머신을 vVols 데이터스토어로 마이그레이션하면 vVols 데이터스토어에 있는 가상 머신의 전원을 켜는 것을 포함한 어떠한 관리 작업도 수행할 수 없습니다.
+
+.이 작업 정보
+NFS 및 VMFS 데이터스토어에서 vVols 데이터스토어로 마이그레이션할 때 vCenter Server는 vStorage VMFS 데이터스토어에서 데이터를 이동할 때는 VAAI(vStorage API for Array Integration) 오프로드를 사용하지만, NFS VMDK 파일에서 이동할 때는 사용하지 않습니다. VAAI 오프로드는 일반적으로 호스트의 부하를 줄여줍니다.
+
+.단계
+. 마이그레이션할 가상 머신을 마우스 오른쪽 버튼으로 클릭하고 *마이그레이션*을 선택합니다.
+. *저장 위치만 변경*을 선택한 다음 *다음*을 선택합니다.
+. 마이그레이션할 데이터스토어의 기능과 일치하는 가상 디스크 형식, VM 스토리지 정책 및 vVol 데이터스토어를 선택하십시오.
+. 설정을 검토하고 *완료*를 선택합니다.
+

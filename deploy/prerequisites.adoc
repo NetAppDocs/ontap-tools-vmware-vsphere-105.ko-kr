@@ -1,0 +1,265 @@
+---
+permalink: deploy/prerequisites.html 
+sidebar: sidebar 
+keywords: ONTAP tools,Storage Replication Adapter 
+summary: ONTAP tools for VMware vSphere를 배포하기 전에 배포 패키지의 공간 요구사항과 몇 가지 기본 호스트 시스템 요구 사항을 숙지해야 합니다. 
+---
+= ONTAP tools for VMware vSphere 요구 사항 및 구성 제한
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+ONTAP tools for VMware vSphere를 배포하기 전에 배포 패키지의 공간 요구사항과 몇 가지 기본 호스트 시스템 요구 사항을 숙지해야 합니다.
+
+ONTAP tools for VMware vSphere를 VMware vCenter Server Virtual Appliance(vCSA)와 함께 사용할 수 있습니다. ESXi 호스트가 포함된 지원되는 vSphere 환경에 ONTAP tools for VMware vSphere를 배포해야 합니다.
+
+
+
+[[system-requirements]]
+== 시스템 요구 사항
+
+* *노드별 설치 패키지 공간 요구사항*
++
+** 씬 프로비저닝 설치의 경우 15GB
+** Thick 프로비저닝 설치의 경우 348GB
+
+
+* *호스트 시스템 크기 요구 사항* 아래 표는 각 배포 규모에 권장되는 메모리 용량을 보여줍니다. 고가용성(HA) 배포의 경우, 표에 표시된 어플라이언스 크기의 3배가 필요합니다.
+
+
+|===
+
+
+| *배포 유형* | *노드당 CPU 개수* | *노드당 메모리(GB)* | *노드당 씩 프로비저닝된 디스크 공간(GB)* 
+
+
+| 소형 | 9 | 18 | 350 
+
+
+| 중간 | 13 | 26 | 350 
+
+
+| 대규모 참고: 대규모 배포는 HA 구성에만 해당됩니다. | 17 | 34 | 350 
+|===
+
+NOTE: 백업이 활성화되면 각 ONTAP tools 클러스터는 VM이 배포된 데이터스토어에 50GB의 추가 공간이 필요합니다. 따라서 고가용성(HA)을 사용하지 않는 경우 400GB, 고가용성(HA)을 사용하는 경우 총 1100GB의 공간이 필요합니다.
+
+
+
+[[minimum-storage-and-application-requirements]]
+== 최소 스토리지 및 애플리케이션 요구사항
+
+|===
+| 스토리지, 호스트 및 애플리케이션 | 버전 요구 사항 
+
+
+| ONTAP | 9.15.1, 9.16.1 및 9.17.0 
+
+
+| ONTAP tools 지원 ESXi 호스트 | 7.0.3 버전 이후 
+
+
+| ONTAP tools 지원 vCenter Server | 7.0U3 이후 버전 
+
+
+| VASA Provider | 3.0 
+
+
+| OVA 애플리케이션 | 10.5 
+
+
+| ONTAP tools 가상 머신을 배포하기 위한 ESXi 호스트 | 7.0U3 및 8.0U3 
+
+
+| vCenter Server를 사용하여 ONTAP tools 가상 머신을 배포합니다 | 7.0 및 8.0 
+|===
+
+NOTE: ONTAP tools for VMware vSphere 10.4부터 가상 머신 하드웨어 버전이 10에서 17로 변경되었습니다.
+
+상호 운용성 매트릭스 도구(IMT)에는 ONTAP, vCenter Server, ESXi 호스트 및 플러그인 애플리케이션의 지원 버전에 대한 최신 정보가 포함되어 있습니다.
+
+https://imt.netapp.com/matrix/imt.jsp?components=105475;&solution=1777&isHWU&src=IMT["상호운용성 매트릭스 도구"^]
+
+
+
+[[port-requirements]]
+== 포트 요구 사항
+
+다음 표는 NetApp이 사용하는 네트워크 포트와 그 용도를 설명합니다. 포트에는 세 가지 유형이 있습니다.
+
+* 외부 포트: 이러한 포트는 Kubernetes 클러스터 또는 노드 외부에서 접근할 수 있습니다. 이를 통해 서비스는 외부 네트워크 또는 사용자와 통신할 수 있으며, 클러스터 환경 외부의 시스템과 통합할 수 있습니다.
+* 노드 간 포트: 이러한 포트는 Kubernetes 클러스터 내 노드 간 통신을 가능하게 합니다. 데이터 공유 및 협업과 같은 클러스터 작업에 필요합니다. 단일 노드 배포의 경우 노드 간 포트는 해당 노드 내에서만 사용되며 외부 액세스가 필요하지 않습니다. 노드 간 포트는 클러스터 외부에서 트래픽을 허용할 수 있습니다. 방화벽 규칙을 사용하여 노드 간 포트의 인터넷 액세스를 차단하십시오.
+* 내부 포트: 이러한 포트는 ClusterIP 주소를 사용하여 Kubernetes 클러스터 내부에서 통신합니다. 외부로 노출되지 않으므로 방화벽 규칙에 추가할 필요가 없습니다.
+
+
+
+NOTE: ONTAP tools 노드들이 서로 원활한 통신을 유지할 수 있도록 모든 노드가 동일한 서브넷에 있는지 확인하십시오.
+
+포트 요구 사항 표를 펼치거나 접으려면 클릭하십시오.
+
+[%collapsible]
+====
+|===
+| *서비스/구성 요소 이름* | *포트* | *프로토콜* | *포트 유형* | *설명* 
+
+
+| ntv-gateway-svc (LB) | 443, 8443 | TCP | 외부 | VASA Provider 서비스로 들어오는 통신을 위한 통과 포트입니다. VASA Provider 자체 서명 인증서와 사용자 지정 CA 인증서가 이 포트에 저장됩니다. 
+
+
+| SSH | 22 | TCP | 외부 | 원격 서버 로그인 및 명령 실행을 위한 보안 셸(Secure Shell). 
+
+
+| rke2 서버 | 9345 | TCP | 노드 간 | RKE2 슈퍼바이저 API (신뢰할 수 있는 네트워크로 제한). 
+
+
+| kube-apiserver | 6443 | TCP | 노드 간 | Kubernetes API 서버 포트(신뢰할 수 있는 네트워크로 제한). 
+
+
+| rpcbind/portmapper | 111 | TCP/UDP | 노드 간 | 서비스 간 RPC 통신에 사용됩니다. 
+
+
+| coredns (DNS) | 53 | TCP/UDP | 노드 간 | 클러스터 내에서 이름 확인을 위한 도메인 이름 시스템(DNS) 서비스입니다. 
+
+
+| NTP | 123 | UDP | 노드 간 | 시간 동기화를 위한 네트워크 시간 프로토콜(NTP). 
+
+
+| etcd | 2379, 2380, 2381 | TCP | 노드 간 | 클러스터 데이터를 위한 키-값 저장소. 
+
+
+| kube-vip | 2112 | TCP | 노드 간 | Kubernetes API 서버 포트. 
+
+
+| kubelet | 10248, 10250 | TCP | 노드 간 | Kubernetes 구성 요소 
+
+
+| kube-controller | 10257 | TCP | 노드 간 | Kubernetes 구성 요소 
+
+
+| cloud-controller | 10258 | TCP | 노드 간 | Kubernetes 구성 요소 
+
+
+| kube-scheduler | 10259 | TCP | 노드 간 | Kubernetes 구성 요소 
+
+
+| kube-proxy | 10249, 10256 | TCP | 노드 간 | Kubernetes 구성 요소 
+
+
+| calico-node | 9091, 9099 | TCP | 노드 간 | Calico 네트워킹 구성 요소. 
+
+
+| containerd | 10010 | TCP | 노드 간 | 컨테이너 데몬 서비스. 
+
+
+| VXLAN(Flannel) | 8472 | UDP | 노드 간 | 포드 간 통신을 위한 오버레이 네트워크. 
+|===
+
+NOTE: 고가용성(HA) 배포를 위해서는 모든 노드 간에 UDP 포트 8472가 열려 있는지 확인해야 합니다. 이 포트는 노드 간 포드 통신을 가능하게 하며, 이 포트를 차단하면 노드 간 네트워킹이 중단됩니다.
+
+====
+
+
+[[configuration-limits-to-deploy-ontap-tools-for-vmware-vsphere-for-vvols-datastores]]
+== ONTAP tools for VMware vSphere를 vVols 데이터스토어에 배포하기 위한 구성 한계
+
+다음 표를 참고하여 VMware vSphere용 ONTAP tools를 구성할 수 있습니다.
+
+|===
+
+
+| *배포* | *유형* | *vVols 개수* | *호스트 수* 
+
+
+| 비-HA | 작은 (S) | 최대 12K | 32 
+
+
+| 비-HA | 중간(M) | 최대 24K | 64 
+
+
+| 고가용성 | 작은 (S) | 최대 24K | 64 
+
+
+| 고가용성 | 중간(M) | 최대 50,000 | 128 
+
+
+| 고가용성 | 대형(L) | 최대 10만 | 256 
+|===
+
+NOTE: 표에 표시된 호스트 수는 연결된 모든 vCenters의 총합입니다.
+
+
+
+[[configuration-limits-to-deploy-ontap-tools-for-vmware-vsphere-for-vmfs-and-nfs-datastores]]
+== VMFS 및 NFS 데이터스토어용 ONTAP tools for VMware vSphere 배포를 위한 구성 제한
+
+이 섹션에 나열된 구성 제한 사항은 NetApp에서 검증되고 지원됩니다. 실제 제한 사항은 환경 및 워크로드에 따라 다를 수 있습니다. 이러한 제한을 초과하면 성능이나 지원 가능성에 영향을 미칠 수 있으므로 권장하지 않습니다. 표를 검토할 때 다음 사항을 고려하십시오.
+
+* 가상 머신 재해 복구(DR)는 동기식, 비동기식 또는 엄격한 동기식 정책을 사용하여 구성됩니다. NVMe 프로토콜에서는 DR이 지원되지 않습니다.
+* ESXi 호스트 클러스터 보호는 SnapMirror Active Sync를 사용하는데, 이는 다중 vCenter 배포를 지원하지 않습니다.
+* ONTAP tools는 배포 규모에 따라 ESXi 호스트 및 데이터 저장소의 수만 제한합니다. ONTAP tools에 연결할 수 있는 vCenter Server의 수에는 제한이 없습니다.
+* ONTAP tools는 모든 스토리지 객체를 병렬로 검색합니다. ONTAP 스토리지 객체에 대한 구성 제한은 현재 사용 중인 객체 수와 관계없이 적용됩니다.
+* ONTAP tools는 온보딩할 수 있는 vCenter Server의 수에 제한을 두지 않습니다. 구성 제한은 지원되는 호스트 및 데이터스토어 수에 따라 결정되며, 자세한 내용은 다음 표에 나와 있습니다.
+
+
+|===
+| 구축 | VMFS 및 NFS 데이터 저장소 수 | DR이 설정된 VMFS 데이터 저장소 수 | 호스트 수 
+
+
+| 비HA 소형 | 200 | 80 | 32 
+
+
+| 비-HA 중간 | 250 | 100 | 32 
+
+
+| HA Small | 350 | 200 | 64 
+
+
+| HA Medium | 600 | 200 | 128 
+
+
+| HA Large | 1024 | 250 | 256 
+|===
+
+
+[[ontap-tools-for-vmware-vsphere-storage-replication-adapter-sra]]
+== ONTAP tools for VMware vSphere - Storage Replication Adapter (SRA)
+
+다음 표는 ONTAP tools for VMware vSphere를 사용하는 VMware Live Site Recovery 인스턴스당 지원되는 수를 보여줍니다.
+
+|===
+| *vCenter 배포 크기* | *소형* | *중간* 
+
+
+| 어레이 기반 복제를 사용하여 보호하도록 구성된 가상 머신의 총 개수 | 2000 | 5000 
+
+
+| 어레이 기반 복제 보호 그룹의 총 개수 | 250 | 250 
+
+
+| 복구 계획당 보호 그룹의 총 수 | 50 | 50 
+
+
+| 복제된 데이터 저장소 수 | 255 | 255 
+
+
+| VM 개수 | 4000 | 7000 
+|===
+다음 표는 VMware Live Site Recovery 인스턴스 수와 해당 ONTAP tools for VMware vSphere 배포 규모를 보여줍니다.
+
+|===
+
+
+| *VMware Live Site Recovery 인스턴스 수* | *ONTAP tools 배포 크기* 
+
+
+| 최대 4개 | 소형 
+
+
+| 4~8 | 중간 
+
+
+| 8개 이상 | 대형 
+|===
+자세한 내용은 https://techdocs.broadcom.com/us/en/vmware-cis/live-recovery/live-site-recovery/9-0/overview/site-recovery-manager-system-requirements/operational-limits-of-site-recovery-manager.html["VMware Live Site Recovery의 운영 제한 사항"]을 참조하십시오.

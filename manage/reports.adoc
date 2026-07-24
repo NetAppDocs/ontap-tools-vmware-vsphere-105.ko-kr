@@ -1,0 +1,20 @@
+---
+permalink: manage/reports.html 
+sidebar: sidebar 
+keywords:  
+summary: ONTAP tools for VMware vSphere 플러그인은 가상 머신 및 데이터스토어에 대한 보고서를 제공합니다. 
+---
+= ONTAP tools 보고서
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+ONTAP tools for VMware vSphere 플러그인은 가상 머신 및 데이터스토어에 대한 보고서를 제공합니다. vCenter 클라이언트의 바로 가기 섹션에서 NetApp ONTAP tools for VMware vSphere 플러그인 아이콘을 선택하면 사용자 인터페이스가 개요 페이지로 이동합니다. 가상 머신 및 데이터스토어 보고서를 보려면 Reports 탭을 선택하십시오.
+
+가상 머신 보고서는 검색된 가상 머신 목록(ONTAP 스토리지 기반 데이터스토어의 디스크가 하나 이상 있어야 함)과 성능 지표를 보여줍니다. 가상 머신 레코드를 확장하면 디스크 관련 데이터스토어 정보가 모두 표시됩니다.
+
+데이터스토어 보고서에는 ONTAP 스토리지를 사용하는 ONTAP tools for VMware vSphere가 검색하거나 인식한 데이터스토어와 성능 지표가 나열됩니다.
+
+'열 관리' 옵션을 사용하여 여러 열을 숨기거나 표시할 수 있습니다.

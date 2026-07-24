@@ -1,0 +1,46 @@
+---
+permalink: release-notes/ontap-tools-9-ontap-tools-10-feature-comparison.html 
+sidebar: sidebar 
+keywords: release notes, feature, comparison 
+summary: ONTAP tools for VMware vSphere 9와 ONTAP tools for VMware vSphere 10의 기능 비교에 대해 알아보세요 
+---
+= ONTAP tools for VMware vSphere 9 및 10 기능 비교
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+ONTAP tools for VMware vSphere 9에서 ONTAP tools for VMware vSphere 10.2 이상 버전으로 마이그레이션하는 것이 귀사에 적합한지 알아보십시오.
+
+
+NOTE: 최신 호환성 정보는 https://mysupport.netapp.com/matrix["NetApp 상호 운용성 매트릭스 도구"^]을 참조하십시오.
+
+[cols="20%,25%,30%"]
+|===
+| 기능 | ONTAP tools 9.13 | ONTAP tools 10.2 이상 
+
+
+| 핵심 가치 제안 | 향상된 보안, 규정 준수 및 자동화 기능을 통해 day-0부터 day-2 운영을 효율적으로 간소화하세요. | VMFS용 FC 및 VMFS 전용 NVMe-oF를 포함하도록 지원 범위가 확장되었습니다. NetApp SnapMirror의 사용 편의성, vSphere 메트로 스토리지 클러스터의 간편한 설정, 그리고 3개 사이트 VMware Live Site Recovery 지원 
+
+
+| ONTAP 릴리스 자격 | ONTAP 9.9.1부터 ONTAP 9.16.1까지 | ONTAP tools 10.2의 경우 ONTAP 9.12.1~9.15.1. ONTAP tools 10.3의 경우 ONTAP 9.14.1, 9.15.1, 9.16.0 및 9.16.1. ONTAP tools 10.4의 경우 ONTAP 9.14.1, 9.15.1, 9.16.0 및 9.16.1. ASA r2 시스템을 사용하는 경우 ONTAP tools 10.4에는 ONTAP 9.16.1P3 이상이 필요합니다. ONTAP tools 10.5의 경우 ONTAP 9.15.1, 9.16.1 및 9.17.0 
+
+
+| VMware 릴리스 지원 | vSphere 7.x-8.x VMware Site Recovery Manager(SRM) 8.5부터 VMware Live Site Recovery 9.0까지 | vSphere 7.x-8.x vSphere 9.0 ONTAP tools 10.5 이상 VMware Site Recovery Manager(SRM) 8.7부터 VMware Live Site Recovery 9.0까지 *참고:* ONTAP tools 10.x에서 SRM은 공유 사이트를 지원하여 확장성과 성능을 향상시킵니다. 
+
+
+| 프로토콜 지원 | NFS 및 VMFS 데이터 저장소: NFS(v3 및 v4.1), VMFS(iSCSI 및 FCP) | NFS 및 VMFS 데이터 저장소: NFS(v3 및 v4.1), VMFS(iSCSI/FCP/NVMe-oF) 
+
+
+| 확장성 | 호스트 및 VM: 호스트 300개, VM 최대 1만 개 데이터 저장소: NFS 600개, VMFS 최대 50개 | 호스트 및 가상 머신: 호스트 600개 
+
+
+| 관측 가능성 | 성능, 용량 및 호스트 규정 준수 대시보드 동적 VM 및 데이터 저장소 보고서 | 업데이트된 성능, 용량 및 호스트 규정 준수 대시보드, 동적 VM 및 데이터 저장소 보고서 
+
+
+| 데이터 보호 | VMFS 및 NFS용 SRA 복제. SCV 통합 및 백업을 위한 상호 운용성. | iSCSI VMFS 및 NFS v3 데이터스토어용 SRA 복제, SMAS 및 VMware Live Site Recovery를 결합한 3개 사이트 보호. VMFS를 사용한 FCP에 대한 SRA 지원. 
+
+
+| VASA Provider 지원 | VASA 4.0 | VASA 3.0 
+|===

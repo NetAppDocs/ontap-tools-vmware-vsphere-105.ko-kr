@@ -1,0 +1,54 @@
+---
+permalink: manage/attach-detach-disk.html 
+sidebar: sidebar 
+keywords:  
+summary: 가상 머신에 데이터 디스크를 연결하여 스토리지 용량을 확장합니다. 
+---
+= ONTAP tools에서 VM에 데이터 디스크 연결 또는 분리
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+vSphere의 가상 머신에서 데이터 디스크를 연결하거나 분리하고 스토리지 리소스를 관리하려면 다음 단계를 따르십시오.
+
+
+
+[[attach-a-data-disk-to-a-virtual-machine]]
+== 가상 머신에 데이터 디스크 연결
+
+가상 머신에 데이터 디스크를 연결하여 스토리지를 추가합니다.
+
+.단계
+. vSphere 클라이언트에 로그인합니다.
+. 인벤토리에서 가상 머신을 마우스 오른쪽 버튼으로 클릭하고 *설정 편집*을 선택합니다.
+. *가상 하드웨어* 탭에서 *기존 하드 디스크*를 선택합니다.
+. 디스크가 있는 가상 머신을 선택하십시오.
+. 연결할 디스크를 선택하고 *확인* 버튼을 선택하십시오.
+
+
+.결과
+하드 디스크가 가상 하드웨어 장치 목록에 나타납니다.
+
+
+
+[[detach-a-data-disk-from-the-virtual-machine]]
+== 가상 머신에서 데이터 디스크 분리
+
+더 이상 필요하지 않은 데이터 디스크를 가상 머신에서 분리하십시오. 디스크는 삭제되지 않으며 ONTAP 스토리지 시스템에 유지됩니다.
+
+.단계
+. vSphere 클라이언트에 로그인합니다.
+. 인벤토리에서 가상 머신을 마우스 오른쪽 버튼으로 클릭하고 *설정 편집*을 선택합니다.
+. 포인터를 디스크 위로 이동한 다음 *제거*를 선택하십시오.
++
+
+NOTE: 디스크가 가상 머신에서 제거됩니다. 다른 가상 머신이 해당 디스크를 공유하는 경우 디스크 파일은 삭제되지 않습니다.
+
+
+
+.관련 정보
+https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/7-0/vsphere-virtual-machine-administration-guide-7-0/configuring-virtual-machine-hardwarevm-admin/virtual-disk-configurationvm-admin/add-a-hard-disk-to-a-virtual-machinevm-admin/add-a-new-hard-disk-to-a-virtual-machinevm-admin.html["가상 머신에 새 하드 디스크 추가하기"]
+
+https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/7-0/vsphere-virtual-machine-administration-guide-7-0/configuring-virtual-machine-hardwarevm-admin/virtual-disk-configurationvm-admin/add-a-hard-disk-to-a-virtual-machinevm-admin/add-an-existing-hard-disk-to-a-virtual-machinevm-admin.html["기존 하드 디스크를 가상 머신에 추가"]

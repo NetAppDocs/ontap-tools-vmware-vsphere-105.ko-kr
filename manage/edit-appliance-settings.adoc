@@ -1,0 +1,61 @@
+---
+permalink: manage/edit-appliance-settings.html 
+sidebar: sidebar 
+keywords:  
+summary: ONTAP tools Manager를 사용하여 관리자 암호를 변경할 수 있습니다. 
+---
+= ONTAP 도구 어플라이언스 설정을 변경합니다
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+ONTAP tools Manager를 사용하여 노드 수를 늘리거나 고가용성(HA)을 활성화하여 ONTAP tools for VMware vSphere 구성을 확장할 수 있습니다. 기본적으로 ONTAP tools for VMware vSphere 어플라이언스는 단일 노드, 비HA 구성으로 배포됩니다.
+
+.시작하기 전에
+* OVA 템플릿의 OVA 버전이 노드 1과 동일한지 확인하십시오. 노드 1은 ONTAP tools for VMware vSphere OVA가 처음 배포되는 기본 노드입니다.
+* CPU 핫 추가 및 메모리 핫 플러그가 활성화되어 있는지 확인하십시오.
+* vCenter Server에서 재해 복구 서비스(DRS) 자동화 수준을 부분 자동화로 설정합니다. 고가용성(HA)을 배포한 후에는 자동화 수준을 완전 자동화로 되돌립니다.
+* 고가용성(HA) 설정에서 노드 호스트 이름은 소문자여야 합니다.
+
+
+.단계
+. 웹 브라우저에서 ONTAP tools Manager를 실행합니다. `\https://<ONTAPtoolsIP>:8443/virtualization/ui/`
+. 배포 중에 제공한 ONTAP tools for VMware vSphere 관리자 자격 증명으로 로그인하십시오.
+. 개요 섹션에서 *기기 설정 편집*을 선택하십시오.
+. *구성* 섹션에서 노드 크기를 확장하고 HA 구성을 활성화합니다. vCenter Server 자격 증명을 사용하여 변경하십시오.
++
+HA 구성에서 콘텐츠 라이브러리 세부 정보를 변경할 수 있습니다. 각 편집마다 암호를 입력해야 합니다.
+
++
+
+NOTE: ONTAP tools for VMware vSphere에서는 노드 크기를 늘릴 수는 있지만 줄일 수는 없습니다. 비 HA 설정에서는 중간 크기 구성만 지원됩니다. HA 설정에서는 중간 및 대형 구성이 지원됩니다.
+
+. HA 토글 버튼을 사용하여 HA 구성을 활성화합니다. *HA 설정* 페이지에서 다음 사항을 확인하십시오.
++
+** 콘텐츠 라이브러리는 ONTAP 도구 노드 VM이 실행되는 vCenter Server에 속합니다. vCenter Server 자격 증명은 어플라이언스 변경을 위한 OVA 템플릿을 검증하고 다운로드하는 데 사용됩니다.
+** ONTAP 도구를 호스팅하는 가상 머신은 ESXi 호스트에 직접 배포되지 않습니다. 해당 VM은 클러스터 또는 리소스 풀에 배포해야 합니다.
++
+
+NOTE: HA 구성이 활성화된 후에는 HA를 지원하지 않는 단일 노드 구성으로 되돌릴 수 없습니다.
+
+
+
+. *어플라이언스 설정 편집* 창의 *HA 설정* 섹션에서 노드 2와 3의 세부 정보를 입력할 수 있습니다. ONTAP tools for VMware vSphere는 HA 설정에서 세 개의 노드를 지원합니다.
++
+
+NOTE: ONTAP tools는 워크플로를 간소화하기 위해 대부분의 입력 옵션을 노드 1의 네트워크 정보로 미리 채웁니다. 마법사의 마지막 페이지로 이동하기 전에 입력 데이터를 편집할 수 있습니다. 나머지 두 노드의 IPv6 주소 정보는 ONTAP tools 관리 노드에서 IPv6 주소가 활성화된 경우에만 입력할 수 있습니다.
+
++
+각 ESXi 호스트에는 ONTAP tools VM이 하나만 있어야 합니다. 입력값은 다음 창으로 이동할 때마다 유효성 검사를 거칩니다.
+
+. *요약* 섹션의 세부 정보를 검토하고 변경 사항을 *저장*합니다.
+
+
+.다음 단계
+*개요* 페이지에서는 배포 상태를 확인할 수 있습니다. 또한 작업 보기에서 작업 ID를 사용하여 어플라이언스 설정 편집 작업 상태를 추적할 수 있습니다.
+
+HA 배포가 실패하고 새 노드 상태가 '새로 생성됨'인 경우, HA를 다시 활성화하기 전에 vCenter에서 새 VM을 삭제하십시오.
+
+왼쪽 패널의 *알림* 탭에는 VMware vSphere용 ONTAP tools에 대한 알림이 나열됩니다.

@@ -1,0 +1,42 @@
+---
+permalink: concepts/ontap-tools-overview.html 
+sidebar: sidebar 
+keywords:  
+summary: ONTAP tools for VMware vSphere는 가상 머신의 수명 주기 관리를 위한 도구 모음입니다. VMware 에코시스템과 통합되어 가상 머신의 프로비저닝, 기본 보호 및 재해 복구를 지원합니다. 
+---
+= ONTAP 도구에 대해 알아보세요
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+ONTAP tools for VMware vSphere는 가상 머신 수명 주기 관리를 위한 도구 모음입니다. VMware 에코시스템과 통합되어 데이터스토어 프로비저닝을 간소화하고 가상 머신에 대한 기본 보호 기능을 제공합니다. 이는 수평 확장이 가능하고 이벤트 기반의 마이크로서비스 모음으로, 개방형 가상 어플라이언스(OVA) 형태로 배포됩니다.
+
+ONTAP tools for VMware vSphere은 다음을 지원합니다:
+
+* 가상 머신(VM)의 핵심 기능(예: 보호 및 재해 복구)
+* 스토리지 정책 기반 관리를 위한 VASA Provider
+* 스토리지 정책 기반 관리
+* 스토리지 복제 어댑터(SRA)
+
+
+.VMware용 ONTAP tools for VMware의 고가용성
+ONTAP tools for VMware vSphere는 장애 발생 시에도 중단 없는 운영을 유지할 수 있도록 고가용성(HA) 지원을 제공합니다.
+
+HA 솔루션은 다음과 같은 유형의 장애 발생 시 신속한 복구를 지원합니다.
+
+* 호스트 장애 - 단일 노드 장애만 지원됩니다.
+* 네트워크 오류
+* 가상 머신(게스트 OS) 오류
+* 애플리케이션(ONTAP tools) 오류
+
+
+ONTAP tools for VMware vSphere에 대해 HA를 활성화하기 위해 추가 구성을 수행할 필요가 없습니다.
+
+[NOTE]
+====
+ONTAP tools for VMware vSphere는 vCenter HA를 지원하지 않습니다.
+
+====
+HA 기능을 사용하려면 배포 중 또는 VM 설정에서 CPU 핫 추가 및 메모리 핫 플러그가 활성화되어 있는지 확인하십시오.

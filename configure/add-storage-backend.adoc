@@ -1,0 +1,84 @@
+---
+permalink: configure/add-storage-backend.html 
+sidebar: sidebar 
+keywords:  
+summary: ONTAP 도구에서 vCenter 인스턴스에 대해 로컬로 또는 클러스터 전체 검색을 위해 전역적으로 스토리지 백엔드를 추가 및 관리합니다. 
+---
+= ONTAP tools에 스토리지 백엔드 추가
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+ONTAP tools for VMware vSphere를 사용하여 ESXi 호스트의 스토리지 백엔드를 추가하고 관리할 수 있습니다. 클러스터 또는 SVM을 온보딩하고, MetroCluster 지원을 활성화하고, 안전한 연결을 위한 인증서를 검증할 수 있습니다. ONTAP tools Manager 또는 vSphere 클라이언트를 사용하여 스토리지 백엔드를 구성하고, 인증서 상태를 모니터링하고, 클러스터 변경 후 리소스를 수동으로 다시 검색할 수 있습니다.
+
+로컬에 스토리지 백엔드를 추가하려면 ONTAP tools 인터페이스에서 클러스터 또는 SVM 자격 증명을 사용하십시오. 로컬 스토리지 백엔드는 선택한 vCenter Server에서만 사용할 수 있습니다. ONTAP tools는 vVols 또는 VMFS 데이터스토어 관리를 위해 SVM을 vCenter Server에 매핑합니다. VMFS 데이터스토어 및 SRA 워크플로우의 경우, 클러스터를 전역적으로 매핑하지 않고 SVM 자격 증명을 사용할 수 있습니다.
+
+글로벌 스토리지 백엔드를 추가하려면 ONTAP tools Manager에서 ONTAP 클러스터 자격 증명을 사용하십시오. 글로벌 스토리지 백엔드를 사용하면 vVol 관리에 필요한 클러스터 리소스를 식별하는 검색 워크플로를 수행할 수 있습니다. 멀티테넌트 환경에서는 SVM 사용자를 로컬에 추가하여 vVols 데이터스토어를 관리할 수 있습니다.
+
+글로벌 및 로컬 스토리지 백엔드에 대한 자세한 내용은 KB 문서 https://kb.netapp.com/data-mgmt/OTV/VSC_Kbs/OTV_10_What_is_storage_backend_global_and_local_scope["OTV 10: 스토리지 백엔드 글로벌 및 로컬 범위란 무엇인가"^]를 참조하십시오.
+
+MetroCluster 지원이 ONTAP에서 활성화된 경우 소스 및 대상 클러스터를 로컬 또는 글로벌 스토리지 백엔드로 온보딩하십시오.
+
+.시작하기 전에
+인증서에 유효한 SAN(Subject Alternative Name) 필드가 포함되어 있는지 확인하십시오. ONTAP 시스템은 SAN 필드를 사용하여 클러스터 및 SVM 관리 LIF를 식별합니다.
+
+[role="tabbed-block"]
+====
+.ONTAP tools Manager 사용
+--
+
+NOTE: 멀티테넌트 환경에서는 스토리지 백엔드 클러스터를 전역적으로 추가하고 SVM을 로컬로 추가하여 SVM 사용자 자격 증명을 사용할 수 있습니다.
+
+.단계
+. 웹 브라우저에서 ONTAP tools Manager를 실행합니다. `\https://<ONTAPtoolsIP>:8443/virtualization/ui/`
+. 배포 중에 제공한 ONTAP tools for VMware vSphere 관리자 자격 증명으로 로그인하십시오.
+. 사이드바에서 *스토리지 백엔드*를 선택합니다.
+. 스토리지 백엔드를 추가하고 서버 IP 주소 또는 FQDN, 사용자 이름 및 비밀번호 정보를 제공하십시오.
++
+
+NOTE: IPv4 및 IPv6 주소 관리 LIF가 지원됩니다.
+
+. ONTAP 클러스터 인증서를 자동으로 가져와서 승인하거나, 인증서 위치를 찾아 수동으로 업로드할 수 있습니다.
++
+
+NOTE: 필요한 경우 유지 관리 콘솔에서 SAN(Subject Alternative Name) 유효성 검사를 비활성화할 수 있습니다. 자세한 내용은 link:../manage/change-valid-flag.html["인증서 유효성 검사 플래그 변경"]을 참조하십시오.
+
+. 추가하는 스토리지 백엔드가 MetroCluster 구성의 일부인 경우, ONTAP Tools Manager에 피어링된 클러스터를 추가하라는 팝업 메시지가 표시됩니다. *추가*를 선택하고 MetroCluster 피어 스토리지 백엔드에 대한 세부 정보를 입력하십시오.
++
+
+NOTE: ONTAP 시스템이 전환 및 스위치백을 수행한 후 ONTAP tools 검색을 수동으로 실행하십시오.
+
+
+
+--
+.vSphere 클라이언트 사용자 인터페이스 사용
+--
+
+NOTE: vVols 데이터스토어는 vSphere 클라이언트 사용자 인터페이스를 통한 SVM 사용자의 직접 추가를 지원하지 않습니다.
+
+. vSphere 클라이언트에 로그인합니다.
+. 바로가기 페이지에서 플러그인 섹션 아래에 있는 *NetApp ONTAP tools*를 선택합니다.
+. 사이드바에서 *스토리지 백엔드*를 선택합니다.
+. 스토리지 백엔드를 추가하고 서버 IP 주소, 사용자 이름, 비밀번호 및 포트 정보를 제공하십시오.
++
+
+NOTE: 클러스터 기반 자격 증명과 IPv4 또는 IPv6 관리 LIF를 사용하여 스토리지 백엔드를 추가할 수 있습니다. SVM 사용자를 직접 추가하려면 SVM 기반 자격 증명과 SVM 관리 LIF를 제공하십시오. 클러스터가 이미 온보딩된 경우 해당 클러스터에서 SVM 사용자를 다시 온보딩할 수 없습니다.
+
+. ONTAP 클러스터 인증서를 자동으로 가져와서 승인하거나, 인증서 위치를 찾아 수동으로 업로드할 수 있습니다.
+. 추가된 스토리지 백엔드가 MetroCluster 구성의 일부인 경우, ONTAP tools는 *MetroCluster 피어 추가* 화면을 표시합니다. 피어 스토리지 백엔드를 추가하려면 *피어 추가*를 선택하십시오.
++
+
+NOTE: ONTAP 시스템이 전환 및 스위치백을 수행한 후 ONTAP tools 검색을 수동으로 실행하십시오.
+
+
+
+--
+====
+ONTAP tools는 *스토리지 백엔드* 페이지에 새로 추가된 스토리지 백엔드를 나열합니다. 인증서가 30일 이내에 만료되는 경우, ONTAP tools는 인증서 만료일 열에 경고를 표시합니다. 만료 후에 ONTAP tools는 스토리지 시스템에 연결할 수 없기 때문에 스토리지 백엔드를 알 수 없음으로 표시합니다.
+
+.관련 정보
+https://kb.netapp.com/data-mgmt/OTV/VSC_Kbs/OTV_10_What_is_storage_backend_global_and_local_scope["OTV 10: 스토리지 백엔드 글로벌 및 로컬 범위란 무엇인가"^]
+
+https://docs.netapp.com/us-en/ontap-metrocluster/install-ip/task_sw_config_configure_clusters.html["클러스터를 MetroCluster 구성으로 설정"]

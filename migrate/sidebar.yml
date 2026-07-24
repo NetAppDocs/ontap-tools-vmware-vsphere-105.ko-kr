@@ -1,0 +1,8 @@
+---
+section: migrate
+title: ONTAP tools for VMware vSphere 9.xx를 10.5으로 마이그레이션
+entries:
+- title: 최신 ONTAP tools for VMware vSphere로 마이그레이션
+  url: "/migrate/migrate-to-latest-ontaptools.html"
+- title: VASA Provider를 마이그레이션하고 SRA를 업데이트합니다.
+  url: "/migrate/sra-vasa-migration.html"

@@ -1,0 +1,29 @@
+---
+permalink: manage/mount-a-vvols-datastore.html 
+sidebar: sidebar 
+keywords: Mount vVol 
+summary: 'Mounting vVols Datastore 대화 상자를 사용하여 VMware Virtual Volumes \(vVols\) 데이터스토어를 하나 이상의 추가 호스트에 마운트할 수 있습니다. 데이터스토어를 마운트하면 추가 호스트에 스토리지 액세스가 제공됩니다. API를 통해서만 vVols 데이터스토어를 마운트 해제할 수 있습니다.' 
+---
+= ONTAP tools에서 vVols 데이터 저장소 마운트
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+VMware Virtual Volumes(vVols) 데이터스토어를 하나 이상의 추가 호스트에 마운트하여 추가 호스트에 대한 스토리지 액세스를 제공할 수 있습니다. vVols 데이터스토어는 API를 통해서만 마운트 해제할 수 있습니다.
+
+
+NOTE:  https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/9-0/use-quickstart-to-add---host-to-a-cluster.html["vSphere 클러스터에 ESX 호스트 추가 워크플로"]를 사용하여 새 ESXi 호스트를 추가할 때 예약된 호스트 검색이 완료될 때까지 기다린 후 ONTAP tools에 표시되도록 하십시오. 또는 NetApp ONTAP tools 개요 화면에서 수동으로 검색을 실행할 수 있습니다.
+
+.단계
+. vSphere Client 홈 페이지에서 *호스트 및 클러스터*를 선택합니다.
+. 탐색 창에서 데이터 저장소가 포함된 데이터 센터를 선택합니다.
+. 데이터스토어를 마우스 오른쪽 버튼으로 클릭하고 *NetApp ONTAP tools* > *데이터스토어 마운트*를 선택합니다.
+. *호스트에 데이터 저장소 마운트* 대화 상자에서 데이터 저장소를 마운트할 호스트를 선택한 다음 *마운트*를 선택합니다.
+
+
+최근 작업 패널에는 진행 상황이 표시됩니다.
+
+.관련 주제
+link:../manage/add-vsphere-host.html["새로운 VMware vSphere 호스트 추가"]

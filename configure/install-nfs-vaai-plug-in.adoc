@@ -1,0 +1,53 @@
+---
+permalink: configure/install-nfs-vaai-plug-in.html 
+sidebar: sidebar 
+keywords:  
+summary: 'ONTAP tools for VMware vSphere를 사용하여 NetApp NFS Plug-in for VMware vStorage APIs for Array Integration \(VAAI\)을 설치할 수 있습니다.' 
+---
+= ONTAP tools를 사용하여 NFS VAAI 플러그인 설치
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+NFS vStorage API for Array Integration(NFS VAAI) 플러그인은 VMware vSphere를 NFS 스토리지 어레이에 연결합니다. ONTAP tools for VMware vSphere를 사용하여 VAAI 플러그인을 설치하십시오. 이를 통해 ESXi 호스트 대신 NFS 스토리지 어레이에서 특정 스토리지 작업을 처리할 수 있습니다.
+
+.시작하기 전에
+*  https://mysupport.netapp.com/site/products/all/details/nfsplugin-vmware-vaai/downloads-tab["NetApp VMware VAAI용 NFS 플러그인"] 설치 패키지를 다운로드하십시오.
+* vSphere 7.0 U3(최신 패치 이상) 및 ONTAP 9.14.1 이상이 설치된 ESXi 호스트가 있는지 확인하십시오.
+* NFS 데이터 저장소를 마운트합니다.
+
+
+.단계
+. vSphere 클라이언트에 로그인합니다.
+. 플러그인 섹션에서 *바로가기* > *NetApp ONTAP tools*를 선택하십시오.
+. *설정* > *NFS VAAI 도구*를 선택합니다.
+. 이미 VAAI 플러그인을 vCenter Server에 업로드한 경우 *기존 버전*에서 *변경*을 선택하십시오. 업로드하지 않은 경우 *업로드*를 선택하십시오.
+.  `.vib` 파일을 찾아 선택한 다음 *업로드*를 선택하여 ONTAP tools에 파일을 업로드하십시오.
+. *ESXi 호스트에 설치*를 선택하고 NFS VAAI 플러그인을 설치할 ESXi 호스트를 선택한 다음 *설치*를 선택합니다.
++
+vSphere 웹 클라이언트에는 플러그인을 설치할 수 있는 ESXi 호스트만 표시됩니다. 최근 작업 섹션에서 설치 진행 상황을 모니터링할 수 있습니다.
+
+. 설치 후 ESXi 호스트를 수동으로 재시작하십시오.
++
+ESXi 호스트를 재시작하면 ONTAP tools for VMware vSphere에서 NFS VAAI 플러그인을 자동으로 감지하고 활성화합니다.
+
+
+
+.다음 단계
+NFS VAAI 플러그인을 설치하고 ESXi 호스트를 재부팅한 후 VAAI 복사 오프로드를 위한 NFS 내보내기 정책을 구성하십시오. 내보내기 정책 규칙이 다음 요구 사항을 충족하는지 확인하십시오.
+
+* 해당 ONTAP 볼륨은 NFSv4 호출을 허용합니다.
+* 루트 사용자는 루트 권한을 유지하며 모든 접합 상위 볼륨에서 NFSv4가 허용됩니다.
+* VAAI 지원 옵션은 해당 NFS 서버에 설정됩니다.
+
+
+자세한 내용은  https://kb.netapp.com/on-prem/ontap/DM/VAAI/VAAI-KBs/Configure_the_correct_NFS_export_policies_for_VAAI_copy_offload["VAAI 복사 오프로드를 위해 올바른 NFS 내보내기 정책을 구성합니다"]KB 문서를 참조하십시오.
+
+.관련 정보
+https://docs.netapp.com/us-en/ontap/nfs-admin/support-vmware-vstorage-over-nfs-concept.html["NFS를 통한 VMware vStorage 지원"]
+
+https://docs.netapp.com/us-en/ontap/nfs-admin/enable-disable-nfsv40-task.html["NFSv4.0 활성화 또는 비활성화"]
+
+https://docs.netapp.com/us-en/ontap/nfs-admin/ontap-support-nfsv42-concept.html#nfs-v4-2-security-labels["ONTAP의 NFSv4.2 지원"]

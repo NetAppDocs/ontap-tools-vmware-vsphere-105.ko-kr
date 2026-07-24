@@ -1,0 +1,183 @@
+---
+permalink: configure/create-datastore.html 
+sidebar: sidebar 
+keywords:  
+summary: 호스트 클러스터 수준에서 데이터 저장소를 생성하면 ONTAP tools는 해당 데이터 저장소를 모든 대상 호스트에 마운트하고 필요한 권한이 있는 경우에만 작업을 활성화합니다. 
+---
+= ONTAP tools에서 데이터 저장소를 생성합니다
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+호스트 클러스터 수준에서 데이터 저장소를 생성하면 ONTAP tools는 해당 데이터 저장소를 모든 대상 호스트에 마운트하고 필요한 권한이 있는 경우에만 작업을 활성화합니다.
+
+*기본 데이터 저장소와 vCenter Server 및 ONTAP tools로 관리되는 데이터 저장소 간의 상호 운용성*
+
+ONTAP tools for VMware vSphere 10.4부터 ONTAP tools는 데이터스토어에 대한 중첩 igroup을 생성합니다. 상위 igroup은 데이터스토어에 특화되고 하위 igroup은 호스트에 매핑됩니다. ONTAP System Manager에서 플랫 igroup을 생성하고 이를 사용하여 ONTAP tools를 사용하지 않고도 VMFS 데이터스토어를 생성할 수 있습니다. 자세한 내용은 https://docs.netapp.com/us-en/ontap/san-admin/manage-san-initiators-task.html["SAN 이니시에이터 및 igroup 관리"]을 참조하십시오.
+
+스토리지를 온보딩하고 데이터스토어 검색을 실행하면 ONTAP tools가 VMFS 데이터스토어의 플랫 igroup을 중첩 igroup으로 변경합니다.  이전의 플랫 igroup을 사용하여 새 데이터스토어를 생성할 수 없습니다.  중첩 igroup을 재사용하려면 ONTAP tools 인터페이스 또는 REST API를 사용하십시오.
+
+[role="tabbed-block"]
+====
+.vVols 데이터스토어를 생성합니다.
+--
+ONTAP tools for VMware vSphere 10.3부터 ASA r2 시스템에서 공간 효율성을 thin으로 설정하여 vVols 데이터스토어를 생성할 수 있습니다.vVol. VASA Provider는 vVol 데이터스토어를 생성하는 동안 컨테이너와 원하는 프로토콜 엔드포인트를 생성합니다. VASA Provider는 이 컨테이너에 백업 볼륨을 할당하지 않습니다.
+
+.시작하기 전에
+* 루트 애그리게이트가 SVM에 매핑되지 않도록 하십시오.
+* VASA Provider가 선택한 vCenter에 등록되어 있는지 확인하십시오.
+* ASA r2 스토리지 시스템에서 SVM은 SVM 사용자를 위해 애그리게이트에 매핑되어야 합니다.
+
+
+.단계
+. vSphere 클라이언트에 로그인합니다.
+. 호스트 시스템, 호스트 클러스터 또는 데이터 센터를 마우스 오른쪽 버튼으로 클릭하고 *NetApp ONTAP tools* > *데이터 저장소 생성*을 선택합니다.
+. *데이터 저장소 유형*으로 vVols를 선택합니다.
+. *데이터 저장소 이름*과 *프로토콜* 정보를 입력하십시오.
++
+
+NOTE: ASA r2 시스템은 vVols에 대해 iSCSI 및 FC 프로토콜을 지원합니다.
+
+. 데이터스토어를 생성할 스토리지 VM을 선택합니다.
+. 고급 옵션에서:
++
+** *사용자 지정 내보내기 정책*을 선택하는 경우 모든 개체에 대해 vCenter에서 검색을 실행해야 합니다. 이 옵션은 사용하지 않는 것이 좋습니다.
+** iSCSI 및 FC 프로토콜에 대해 *Custom initiator group* 이름을 선택할 수 있습니다.
++
+
+NOTE: ASA r2 스토리지 시스템 유형 SVM에서는 데이터 저장소가 논리적 컨테이너일 뿐이므로 스토리지 유닛(LUN/네임스페이스)이 생성되지 않습니다.
+
+
+
+. *저장소 속성* 창에서 새 볼륨을 생성하거나 기존 볼륨을 사용할 수 있습니다. 하지만 이 두 가지 유형의 볼륨을 결합하여 vVols 데이터스토어를 생성할 수는 없습니다.
++
+새 볼륨을 생성할 때 데이터스토어에서 QoS를 활성화할 수 있습니다. 기본적으로 LUN 생성 요청마다 하나의 볼륨이 생성됩니다. ASA r2 스토리지 시스템의 vVols 데이터스토어의 경우 이 단계를 건너뛸 수 있습니다.
+
+. *요약* 창에서 선택 내용을 검토하고 *완료*를 선택하십시오.
+
+
+--
+.NFS 데이터스토어 생성
+--
+NFS 데이터스토어는 NFS 프로토콜을 사용하여 ESXi 호스트를 공유 스토리지에 연결합니다. 간단하고 유연하며 VMware vSphere 환경에서 사용됩니다.
+
+.단계
+. vSphere 클라이언트에 로그인합니다.
+. 호스트 시스템, 호스트 클러스터 또는 데이터 센터를 마우스 오른쪽 버튼으로 클릭하고 *NetApp ONTAP tools* > *데이터 저장소 생성*을 선택합니다.
+. *데이터 저장소 유형* 필드에서 NFS를 선택합니다.
+. *이름 및 프로토콜* 창에 데이터 저장소 이름, 크기 및 프로토콜 정보를 입력합니다. 고급 옵션에서 *데이터 저장소 클러스터*와 *Kerberos 인증*을 선택합니다.
++
+
+NOTE: Kerberos 인증은 NFS 4.1 프로토콜이 선택된 경우에만 사용할 수 있습니다.
+
+. *스토리지* 창에서 *플랫폼* 및 *스토리지 VM* 을 선택합니다.
+. 고급 옵션에서 *사용자 지정 내보내기 정책*을 선택하면 모든 개체에 대해 vCenter에서 검색을 실행합니다. 이 옵션은 사용하지 않는 것이 좋습니다.
++
+
+NOTE: SVM의 기본 볼륨 정책 또는 루트 볼륨 정책을 사용하여 NFS 데이터스토어를 생성할 수 없습니다.
+
++
+** 고급 옵션에서 *비대칭* 토글 버튼은 플랫폼 드롭다운 메뉴에서 성능 또는 용량이 선택된 경우에만 표시됩니다.
+** 플랫폼 드롭다운 메뉴에서 *모두* 옵션을 선택하면 vCenter의 모든 SVM을 볼 수 있습니다. 플랫폼 및 비대칭 플래그는 가시성에 영향을 미치지 않습니다.
+
+
+. *저장소 속성* 창에서 볼륨 생성을 위한 애그리게이트를 선택합니다. 고급 옵션에서 필요에 따라 *공간 예약* 및 *QoS 활성화*를 선택합니다.
+. 요약 창에서 선택 사항을 검토하고 완료를 선택하십시오.
+
+
+ONTAP tools는 NFS 데이터스토어를 생성하고 모든 호스트에 마운트합니다.
+
+--
+.VMFS 데이터스토어 생성
+--
+VMFS는 가상 머신 파일을 저장하는 클러스터형 파일 시스템입니다. 여러 ESXi 호스트가 vMotion 및 고가용성 기능을 위해 동일한 VM 파일에 동시에 액세스할 수 있습니다.
+
+보호된 클러스터에서:
+
+* VMFS 데이터스토어만 생성할 수 있습니다. 보호된 클러스터에 VMFS 데이터스토어를 추가하면 자동으로 보호됩니다.
+* 보호된 호스트 클러스터가 하나 이상 있는 데이터 센터에는 데이터 저장소를 생성할 수 없습니다.
+* 상위 호스트 클러스터가 "자동 장애 조치 이중화 정책"(균일 또는 비균일 구성)으로 보호되는 경우 ESXi 호스트에 데이터 저장소를 생성할 수 없습니다.
+* VMFS 데이터스토어는 비동기 관계로 보호되는 ESXi 호스트에만 생성할 수 있습니다. "자동 장애 조치 이중화" 정책으로 보호되는 호스트 클러스터의 일부인 ESXi 호스트에는 데이터스토어를 생성하고 마운트할 수 없습니다.
+
+
+.시작하기 전에
+* ONTAP 스토리지 측에서 각 프로토콜에 대한 서비스 및 LIF를 활성화하십시오.
+* ASA r2 스토리지 시스템의 SVM 사용자를 위해 SVM을 애그리게이트에 매핑합니다.
+* NVMe/TCP 프로토콜을 사용하는 경우 ESXi 호스트를 구성하십시오.
++
+.. 검토 https://www.vmware.com/resources/compatibility/detail.php?deviceCategory=san&productid=49677&releases_filter=589,578,518,508,448&deviceCategory=san&details=1&partner=399&Protocols=1&transportTypes=3&isSVA=0&page=1&display_interval=10&sortColumn=Partner&sortOrder=Asc["VMware 호환성 가이드"]
++
+
+NOTE: VMware vSphere 7.0 U3 이상 버전은 NVMe/TCP 프로토콜을 지원합니다. 하지만 VMware vSphere 8.0 이상 버전을 사용하는 것이 좋습니다.
+
+.. 네트워크 인터페이스 카드(NIC) 공급업체가 NVMe/TCP 프로토콜을 사용하는 ESXi NIC를 지원하는지 확인하십시오.
+.. NIC 공급업체 사양에 따라 ESXi NIC를 NVMe/TCP용으로 설정하십시오.
+.. VMware vSphere 7 릴리스를 사용하는 경우 VMware 사이트 https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/7-0/vsphere-storage-7-0/about-vmware-nvme-storage/configure-adapters-for-nvme-over-tcp-storage/configure-vmkernel-binding-for-the-tcp-adapter.html["NVMe over TCP 어댑터에 대한 VMkernel 바인딩 구성"]의 지침에 따라 NVMe/TCP 포트 바인딩을 구성하십시오. VMware vSphere 8 릴리스를 사용하는 경우 https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/vsphere-storage-8-0/about-vmware-nvme-storage/configuring-nvme-over-tcp-on-esxi.html["ESXi에서 TCP를 통한 NVMe 구성"]에 따라 NVMe/TCP 포트 바인딩을 구성하십시오.
+.. VMware vSphere 7 릴리스의 경우, NVMe/TCP 소프트웨어 어댑터를 구성하려면 페이지 https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/7-0/vsphere-storage-7-0/about-vmware-nvme-storage/add-software-nvme-over-rdma-or-nvme-over-tcp-adapters.html["NVMe over RDMA 또는 NVMe over TCP 소프트웨어 어댑터 활성화"]의 지침을 따르십시오. VMware vSphere 8 릴리스의 경우, NVMe/TCP 소프트웨어 어댑터를 구성하려면 https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/vsphere-storage-8-0/about-vmware-nvme-storage/configuring-nvme-over-rdma-roce-v2-on-esxi/add-software-nvme-over-rdma-or-nvme-over-tcp-adapters.html["RDMA를 통한 소프트웨어 NVMe 또는 TCP를 통한 NVMe 어댑터 추가"]을 따르십시오.
+.. ESXi 호스트에서 link:../configure/discover-storage-systems-and-hosts.html["스토리지 시스템 및 호스트 검색"] 작업을 실행하십시오. 자세한 내용은 https://community.netapp.com/t5/Tech-ONTAP-Blogs/How-to-Configure-NVMe-TCP-with-vSphere-8-0-Update-1-and-ONTAP-9-13-1-for-VMFS/ba-p/445429["vSphere 8.0 업데이트 1 및 ONTAP 9.13.1을 사용하여 VMFS 데이터스토어에 NVMe/TCP를 구성하는 방법"]을 참조하십시오.
+
+
+* NVME/FC 프로토콜을 사용하는 경우 다음 단계를 수행하여 ESXi 호스트를 구성하십시오.
++
+.. 아직 활성화하지 않았다면 ESXi 호스트에서 NVMe over Fabrics(NVMe-oF)를 활성화하십시오.
+.. SCSI 조닝을 완료합니다.
+.. ESXi 호스트와 ONTAP 시스템이 물리적 및 논리적 계층에서 연결되어 있는지 확인하십시오.
+
+
+
+
+FC 프로토콜용 ONTAP SVM을 구성하려면 다음을 참조하십시오. https://docs.netapp.com/us-en/ontap/san-admin/configure-svm-fc-task.html["FC용 SVM 구성"]
+
+VMware vSphere 8.0에서 NVMe/FC 프로토콜을 사용하는 방법에 대한 자세한 내용은 https://docs.netapp.com/us-en/ontap-sanhost/nvme_esxi_8.html["ESXi 8.x with ONTAP에 대한 NVMe-oF 호스트 구성"]를 참조하십시오.
+
+VMware vSphere 7.0에서 NVMe/FC를 사용하는 방법에 대한 자세한 내용은  https://docs.netapp.com/us-en/ontap-sanhost/nvme_esxi_8.html["ONTAP NVMe/FC 호스트 구성 가이드"] 및  https://www.netapp.com/pdf.html?item=/media/10681-tr4684.pdf["TR-4684"]을 참조하십시오.
+
+.단계
+. vSphere 클라이언트에 로그인합니다.
+. 호스트 시스템, 호스트 클러스터 또는 데이터 센터를 마우스 오른쪽 버튼으로 클릭하고 *NetApp ONTAP tools* > *데이터 저장소 생성*을 선택합니다.
+. VMFS 데이터 저장소 유형을 선택합니다.
+. *이름 및 프로토콜* 창에 데이터스토어 이름, 크기 및 프로토콜 정보를 입력합니다. 기존 VMFS 클러스터에 새 데이터스토어를 추가하려면 고급 옵션에서 데이터스토어 클러스터를 선택합니다.
+. *Storage* 창에서 스토리지 VM을 선택합니다. 필요에 따라 *고급 옵션* 섹션에서 *사용자 지정 이니시에이터 그룹 이름*을 입력합니다. 데이터스토어에 대해 기존 igroup을 선택하거나 사용자 지정 이름으로 새 igroup을 생성할 수 있습니다.
++
+NVMe/FC 또는 NVMe/TCP 프로토콜을 선택하면 새 네임스페이스 서브시스템이 생성되어 네임스페이스 매핑에 사용됩니다. ONTAP tools는 데이터스토어 이름을 포함하는 자동 생성된 이름을 사용하여 네임스페이스 서브시스템을 생성합니다. *Storage* 창의 고급 옵션에 있는 *custom namespace subsystem name* 필드에서 네임스페이스 서브시스템의 이름을 변경할 수 있습니다.
+
+. *스토리지 속성* 창에서:
++
+.. 드롭다운 옵션에서 *Aggregate*를 선택합니다.
++
+
+NOTE: ASA r2 스토리지 시스템의 경우 스토리지가 분산되어 있으므로 *집계(Aggregate)* 옵션이 표시되지 않습니다. ASA r2 스토리지 시스템 유형으로 SVM을 선택하면 스토리지 속성 페이지에 QoS 활성화 옵션이 표시됩니다.
+
+.. ONTAP tools는 선택한 프로토콜을 기반으로 씬 스페이스 예약이 있는 스토리지 단위(LUN/Namespace)를 생성합니다.
++
+
+NOTE: ONTAP 9.16.1 버전부터 ASA r2 스토리지 시스템은 클러스터당 최대 12개의 노드를 지원합니다.
+
+.. 이기종 클러스터인 12노드 SVM을 사용하는 ASA r2 스토리지 시스템에 대해 *성능 서비스 수준*을 선택하십시오. 선택한 SVM이 동종 클러스터이거나 SVM 사용자를 사용하는 경우에는 이 옵션을 사용할 수 없습니다.
++
+'Any'는 기본 성능 서비스 수준(PSL) 값입니다. 이 설정은 ONTAP 균형 배치 알고리즘을 사용하여 스토리지 유닛을 생성합니다. 하지만 필요에 따라 성능 또는 익스트림 옵션을 선택할 수 있습니다.
+
+.. 필요에 따라 *기존 볼륨 사용* 및 *QoS 활성화* 옵션을 선택하고 세부 정보를 입력하십시오.
++
+
+NOTE: ASA r2 스토리지 유형에서는 볼륨 생성 또는 선택이 스토리지 유닛 생성(LUN/네임스페이스)에 적용되지 않습니다. 따라서 이러한 옵션은 표시되지 않습니다.
+
++
+
+NOTE: 기존 볼륨을 사용하여 NVMe/FC 또는 NVMe/TCP 프로토콜을 사용하는 VMFS 데이터스토어를 생성할 수 없습니다. VMFS 데이터스토어를 위한 새 볼륨을 생성하십시오.
+
+
+
+. *요약* 창에서 데이터 저장소 세부 정보를 검토하고 *완료*를 선택합니다.
+
+
+
+NOTE: 보호된 클러스터에 데이터 저장소를 생성하면 "The datastore is being mounted on a protected Cluster."라는 읽기 전용 메시지가 표시될 수 있습니다.
+
+.결과
+ONTAP tools는 VMFS 데이터스토어를 생성하고 모든 호스트에 마운트합니다.
+
+--
+====

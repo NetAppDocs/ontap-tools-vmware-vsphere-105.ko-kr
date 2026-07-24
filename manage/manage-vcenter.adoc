@@ -1,0 +1,129 @@
+---
+permalink: manage/manage-vcenter.html 
+sidebar: sidebar 
+keywords:  
+summary: vCenters는 호스트, 가상 머신 및 스토리지 백엔드를 제어할 수 있는 중앙 관리 플랫폼입니다. 
+---
+= ONTAP tools에서 vCenter Server 인스턴스 관리
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+vCenter Server 인스턴스는 호스트, 가상 머신 및 스토리지 백엔드를 제어할 수 있는 중앙 관리 플랫폼입니다.
+
+
+
+[[dissociate-storage-backends-with-the-vcenter-server-instance]]
+== vCenter Server 인스턴스와 스토리지 백엔드 연결을 해제합니다.
+
+vCenter Server 목록 페이지에는 연결된 스토리지 백엔드 수가 표시됩니다. 각 vCenter Server 인스턴스는 스토리지 백엔드를 연결하거나 연결 해제할 수 있는 옵션을 가지고 있습니다.
+
+.단계
+. 웹 브라우저에서 ONTAP tools Manager를 실행합니다. `\https://<ONTAPtoolsIP>:8443/virtualization/ui/`
+. 배포 중에 제공한 ONTAP tools for VMware vSphere 관리자 자격 증명으로 로그인하십시오.
+. 사이드바에서 필요한 vCenter Server 인스턴스를 선택하십시오.
+. 스토리지 백엔드와 연결 또는 연결 해제하려는 vCenter Server 옆에 있는 세로 점 세 개(…)를 선택하십시오.
+. *스토리지 백엔드 연결 해제*를 선택합니다.
+
+
+
+
+[[modify-a-vcenter-server-instance]]
+== vCenter Server 인스턴스 수정
+
+vCenter Server 인스턴스를 수정하려면 아래 단계를 따르십시오.
+
+. 웹 브라우저에서 ONTAP tools Manager를 실행합니다. `\https://<ONTAPtoolsIP>:8443/virtualization/ui/`
+. 배포 중에 제공한 ONTAP tools for VMware vSphere 관리자 자격 증명으로 로그인하십시오.
+. 사이드바에서 해당 vCenter Server 인스턴스를 선택하십시오.
+. 수정하려는 vCenter Server 옆의 세로 점 세 개(…)를 선택한 다음 *수정*을 선택합니다.
+. *vCenter 수정* 창에서 사용자 이름, 암호 및 포트 정보를 입력합니다.
+. 인증서를 업로드하고 *수정*을 선택합니다.
+
+
+
+
+[[remove-a-vcenter-server-instance]]
+== vCenter Server 인스턴스 제거
+
+vCenter 서버를 제거하기 전에 모든 스토리지 백엔드를 제거하십시오.
+
+. 웹 브라우저에서 ONTAP tools Manager를 실행합니다. `\https://<ONTAPtoolsIP>:8443/virtualization/ui/`
+. 배포 중에 제공한 ONTAP tools for VMware vSphere 관리자 자격 증명으로 로그인하십시오.
+. 사이드바에서 해당 vCenter Server 인스턴스를 선택하십시오.
+. 제거하려는 vCenter 서버 옆의 세로 점 세 개(…)를 선택한 다음 *제거*를 선택합니다.
++
+
+NOTE: vCenter Server 인스턴스를 제거하면 애플리케이션에서 더 이상 해당 인스턴스를 관리하지 않습니다.
+
+
+
+ONTAP tools에서 vCenter Server 인스턴스를 제거하면 다음 작업이 자동으로 수행됩니다.
+
+* 플러그인이 등록되지 않았습니다.
+* 플러그인 권한 및 플러그인 역할이 제거됩니다.
+
+
+
+
+[[renew-vcenter-server-certificate]]
+== vCenter 서버 인증서 갱신
+
+ONTAP tools는 vCenter 인증서 만료일이 임박했거나 만료되었을 때 알림을 표시합니다. vCenter 인증서를 갱신한 후 다음 단계에 따라 새 인증서를 ONTAP tools에 업로드하십시오.
+
+. ONTAP 도구 원격 진단 셸에 로그인합니다.
+. 진단 셸에서 갱신된 vCenter 인증서를 가져옵니다.
++
+[listing]
+----
+echo | openssl s_client connect <vcenter>:443 2>&1 | sed -n '/-BEGIN CERTIFICATE/,/END CERTIFICATE/p'
+----
+. 인증서가 Base 64 ASCII 형식이고 시작 및 끝 줄이 포함되어 있는지 확인하십시오. 예를 들면 다음과 같습니다.
++
+[listing]
+----
+---{}BEGIN CERTIFICATE{}---
+MIIFUzCCA7ugAwIBAgIJANOgLapcl5oSMA0GCSqGSIb3DQEBCwUAMIGJMQwwCgYD
+VQQDDAN2YzExFDASBgoJkiaJk/IsZAEZFgRkZW1vMRUwEwYKCZImiZPyLGQBGRYF
+bG9jYWwxCzAJBgNVBAYTAlVTMRMwEQYDVQQIDApDYWxpZm9ybmlhMRwwGgYDVQQK
+DBN2YzEuZGVtby5uZXRhcHAuY29tMQwwCgYDVQQLDANMT0QwHhcNMjQwNDA1MTgw
+NTE4WhcNMjYwNDA1MTgwNTE4WjBzMRwwGgYDVQQDDBN2YzEuZGVtby5uZXRhcHAu
+Y29tMQswCQYDVQQGEwJVUzETMBEGA1UECAwKQ2FsaWZvcm5pYTESMBAGA1UEBwwJ
+UGFsbyBBbHRvMQ8wDQYDVQQKDAZOZXRBcHAxDDAKBgNVBAsMA0xPRDCCAaIwDQYJ
+KoZIhvcNAQEBBQADggGPADCCAYoCggGBALU8OCWMtA2gvIC/OTw/7xucvPVuM+b8
+DhzvNpQ2phjfr6ctEhbntPpqPdu+t2CKK7l0mzg3D9cJ/rvMvdDDXr0tgaD1oi2u
+ZDW0CaF0QhLOpNfRXMoogBZ66csEhViAy3CHTcOse770mA/PyoHgrCPZngVlZIiQ
+TIWpdQMbEEzFIkrLfC70UW2MzfublrsH7Dn/kOu/iCSlVJWixKf7SmZtVQ5ZxBTD
+UlJSiqoX1eRXGyunArEvrIpOY9kkKXUElm3hGnk/ZmiuBJ+HqUYqYW+H+7vE3lKa
+6NEqDX+tZotxTx2bXMjeiIWU30ZbshgeXlIG9qc49clBoC9iGjavhctOcaXg/W3h
+dLKK5ds3rpRERgMg6VMkrfiqAJuiq+b3sTvXMAul/3hL7hz5QABAE/hP4ZvIHV02
+WWDQRLiuVFAcDAyvCrO9Irx0Gk1RyRShKYakdWxZ3hhMdLuGq0yvRXqo1Ib94zwO
+JfBJHjFToA/GqwromZgiTzJkKq5xbN8MFwIDAQABo4HSMIHPMAsGA1UdDwQEAwIF
+4DA7BgNVHREENDAygRVlbWFpbEBkZW1vLm5ldGFwcC5jb22HBMCoAB+CE3ZjMS5k
+ZW1vLm5ldGFwcC5jb20wHQYDVR0OBBYEFJ0V0zY+JRpFrEt31ovAY4BLFXmAMB8G
+A1UdIwQYMBaAFENf6fRxWF3OJQNTPIdUpK6kjA78MEMGCCsGAQUFBwEBBDcwNTAz
+BggrBgEFBQcwAoYnaHR0cHM6Ly92YzEuZGVtby5uZXRhcHAuY29tL2FmZC92ZWNz
+L2NhMA0GCSqGSIb3DQEBCwUAA4IBgQBaDfk7GBM4vmhzYCqGrr6KB+h3qeTJ+Y0Y
+5nIPRP1HucawDQ8QTay605ddJ8gFGoxkOQDn9tdXWXGjnTRFOT8R+Hw/nUfVSiDP
+sYienb16copzUNwtqh+m9Ifow74Gf+ulRzEC0EAVO1X/nTEYH6NKM6Wy7y7F8g5J
+lrpM3JY90ZChMqHO3Av/88rbErfQ/gU1brJ3u9Gks4e20Z7Ff312ZKhWRuJDlN2Z
+0tc/gp90N9GxaVvELovq/pdjaZ8xiXCxa6piicrJd9WnqMH1gmxP2PIBDxMDBWBG
+gwsfs5H7VG9MJYks6lViNsGclo0EwEdF0MfoB3JtsWpPWq6+jBua0Jm7/aFCU+Ht
+mykr0gaV7muegoiBQuDma4EkAI31D7ZlUgJQaw157NTk4RW3TFcbtViBHJkM54Hr
+iVm0cl+2BZNi/QTMh/MkWV2dYXJ3NuNlqqfzFY+bUfkzkR4SneMk0HX3joNNYDJv
+siO7bL+k/Pxql27NVIhuCoVJAlcI7ak=
+---{}END CERTIFICATE{}---
+----
+. 출력 결과를 복사하여 바탕화면에  `.pem` 확장자를 가진 텍스트 파일로 저장하세요.
+. 웹 브라우저에서 ONTAP tools Manager를 실행합니다. `\https://<ONTAPtoolsIP>:8443/virtualization/ui/`
+. 배포 중에 제공한 ONTAP tools for VMware vSphere 관리자 자격 증명으로 로그인하십시오.
+. 사이드바에서 해당 vCenter Server 인스턴스를 선택하십시오.
+. 수정하려는 vCenter Server 옆의 세로 점 세 개(…)를 선택한 다음 *수정*을 선택합니다.
+. *vCenter 수정* 창에서 사용자 이름, 암호 및 포트 정보를 입력합니다.
+. 인증서를 업로드하고 *수정*을 선택합니다.
+
+
+.관련 정보
+link:../manage/configure-remote-diagnostic-access.html["원격 진단 액세스 구성"]

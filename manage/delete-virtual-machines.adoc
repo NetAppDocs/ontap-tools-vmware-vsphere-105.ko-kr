@@ -1,0 +1,24 @@
+---
+permalink: manage/delete-virtual-machines.html 
+sidebar: sidebar 
+keywords:  
+summary: 이 섹션의 단계를 따라 VASA 정리 작업을 수행하십시오. 
+---
+= ONTAP tools에서 VASA 구성을 정리합니다
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+VASA 정리 프로세스를 완료하려면 다음 단계를 따르십시오.
+
+
+NOTE: VASA 정리 작업을 시작하기 전에 vVols 데이터 저장소를 모두 제거하는 것이 좋습니다.
+
+.단계
+. \https://OTV_IP:8143/Register.html로 이동하여 플러그인 등록을 해제합니다.
+. vCenter 서버에서 플러그인이 더 이상 사용 가능한 상태가 아닌지 확인하십시오.
+. VMware vSphere VM용 ONTAP tools를 종료합니다.
+. ONTAP tools for VMware vSphere VM을 삭제합니다.
+

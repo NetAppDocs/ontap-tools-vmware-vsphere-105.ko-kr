@@ -1,0 +1,41 @@
+---
+permalink: manage/configure-remote-diagnostic-access.html 
+sidebar: sidebar 
+keywords:  
+summary: ONTAP tools for VMware vSphere를 구성하여 diag 사용자에 대한 SSH 액세스를 활성화할 수 있습니다. 
+---
+= ONTAP tools에 대한 원격 진단 액세스 구성
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+ONTAP tools for VMware vSphere를 구성하여 diag 사용자에 대한 SSH 액세스를 활성화할 수 있습니다.
+
+.시작하기 전에
+vCenter Server 인스턴스에 VASA 공급자 확장 기능을 활성화하십시오.
+
+.이 작업 정보
+SSH를 사용하여 diag 사용자 계정에 액세스하는 데에는 다음과 같은 제한 사항이 있습니다.
+
+* SSH 활성화 시 로그인 계정은 하나만 허용됩니다.
+* 다음 중 하나가 발생하면 diag 사용자 계정에 대한 SSH 액세스가 비활성화됩니다.
++
+** 시간이 만료되었습니다.
++
+로그인 세션은 다음 날 자정(밤 12시)에 만료됩니다.
+
+** SSH를 사용하여 diag 사용자로 다시 로그인합니다.
+
+
+
+
+.단계
+. vCenter 서버에서 VASA Provider 콘솔을 엽니다.
+. 유지보수 사용자로 로그인합니다.
+. Enter `4`를 입력하여 *지원 및 진단*을 선택합니다.
+.  `2`를 입력하여 *원격 진단 액세스 활성화*를 선택합니다.
+. 확인 대화 상자에  `y`을 입력하여 원격 진단 액세스를 활성화합니다.
+. 원격 진단 액세스를 위한 비밀번호를 입력하십시오.
+

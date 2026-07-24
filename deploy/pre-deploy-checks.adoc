@@ -1,0 +1,152 @@
+---
+permalink: deploy/pre-deploy-checks.html 
+sidebar: sidebar 
+keywords: ONTAP tools,Storage Replication Adapter 
+summary: ONTAP tools for VMware vSphere를 배포하기 전에 배포 패키지의 공간 요구사항과 몇 가지 기본 호스트 시스템 요구 사항을 숙지해야 합니다. 
+---
+= ONTAP 도구 배포 전 요구 사항
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+배포를 진행하기 전에 다음 요구 사항이 충족되었는지 확인하십시오.
+
+|===
+| 요구 사항 | 귀하의 상태 
+
+
+| vSphere 버전, ONTAP 버전 및 ESXi 호스트 버전은 ONTAP tools 버전과 호환됩니다. | ❏ 예 ❏ 아니오 
+
+
+| vCenter Server 환경이 설정 및 구성되었습니다. | ❏ 예 ❏ 아니오 
+
+
+| 브라우저 캐시가 삭제되었습니다. | ❏ 예 ❏ 아니오 
+
+
+| 상위 vCenter Server 자격 증명을 가지고 있습니다. | ❏ 예 ❏ 아니오 
+
+
+| 배포 후 등록을 위해 ONTAP tools for VMware vSphere가 연결할 vCenter Server 인스턴스의 로그인 자격 증명이 있어야 합니다. | ❏ 예 ❏ 아니오 
+
+
+| 인증서가 발급된 도메인 이름은 사용자 지정 CA 인증서가 필수적인 다중 vCenter 배포 환경에서 가상 IP 주소에 매핑됩니다. | ❏ 예 ❏ 아니오 
+
+
+| 도메인 이름이 의도한 IP 주소로 확인되는지 확인하기 위해 도메인 이름에 대해 nslookup 검사를 실행했습니다. | ❏ 예 ❏ 아니오 
+
+
+| 인증서는 도메인 이름과 ONTAP tools의 IP 주소로 생성됩니다. | ❏ 예 ❏ 아니오 
+
+
+| ONTAP tools 애플리케이션 및 내부 서비스는 vCenter 서버에서 접근할 수 있습니다. | ❏ 예 ❏ 아니오 
+
+
+| 멀티테넌트 SVM을 사용하는 경우 각 SVM에 SVM 관리 LIF가 있습니다. | ❏ 예 ❏ 아니오 
+|===
+
+
+[[deployment-worksheet]]
+== 배포 워크시트
+
+
+
+[[for-single-node-deployment]]
+=== 단일 노드 배포용
+
+ONTAP tools for VMware vSphere 초기 배포를 위한 필수 정보를 수집하려면 다음 워크시트를 사용하십시오.
+
+|===
+| 요구 사항 | 귀하의 값 
+
+
+| ONTAP 툴 애플리케이션의 IP 주소입니다. ONTAP 툴 관리자 웹 인터페이스(로드 밸런서)에 액세스하기 위한 IP 주소입니다 `\https://<ip>:8443/virtualization/ui/` |  
+
+
+| 내부 통신을 위한 ONTAP tools 가상 IP 주소입니다. 이 IP 주소는 여러 ONTAP tools 인스턴스가 있는 설정에서 내부 통신에 사용됩니다. 이 IP 주소는 ONTAP tools 애플리케이션의 IP 주소와 동일해서는 안 됩니다. (Kubernetes Control Plane) |  
+
+
+| ONTAP tools 관리 노드의 DNS 호스트 이름 |  
+
+
+| 기본 DNS 서버 |  
+
+
+| 보조 DNS 서버 |  
+
+
+| DNS 검색 도메인 |  
+
+
+| ONTAP tools 관리 노드의 IPv4 주소입니다. 관리 네트워크에서 노드 관리 인터페이스에 사용되는 고유한 IPv4 주소입니다. SSH를 통해 ONTAP 도구 어플라이언스에 원격 진단 액세스하는 데 사용됩니다. |  
+
+
+| IPv4 주소에 대한 서브넷 마스크 |  
+
+
+| IPv4 주소의 기본 게이트웨이 |  
+
+
+| IPv6 주소 (선택 사항) |  
+
+
+| IPv6 접두사 길이(선택 사항) |  
+
+
+| IPv6 주소용 게이트웨이(선택 사항) |  
+|===
+
+NOTE: 위의 모든 IP 주소에 대한 DNS 레코드를 생성하십시오. 호스트 이름을 할당하기 전에 DNS에서 사용 가능한 IP 주소에 매핑해야 합니다. 모든 IP 주소는 배포를 위해 선택한 동일한 VLAN에 속해야 합니다.
+
+
+
+[[for-high-availability-ha-deployment]]
+=== 고가용성(HA) 배포용
+
+단일 노드 배포 요구 사항 외에도 고가용성(HA) 배포를 위해서는 다음 정보가 필요합니다.
+
+|===
+
+
+| 요구 사항 | 귀하의 값 
+
+
+| 기본 DNS 서버 |  
+
+
+| 보조 DNS 서버 |  
+
+
+| DNS 검색 도메인 |  
+
+
+| 두 번째 노드의 DNS 호스트 이름 |  
+
+
+| 두 번째 노드의 IP 주소 |  
+
+
+| 세 번째 노드의 DNS 호스트 이름 |  
+
+
+| 세 번째 노드의 IP 주소 |  
+|===
+
+
+[[network-firewall-configuration]]
+== 네트워크 방화벽 구성
+
+모든 관련 IP 주소에 대해 필요한 방화벽 포트가 열려 있는지 확인하십시오. ONTAP tools는 포트 443을 통해 LIF에 액세스해야 합니다. 필요한 포트의 전체 목록은 link:../deploy/prerequisites.html["ONTAP tools for VMware vSphere 요구 사항 및 구성 제한"]의 포트 요구 사항 섹션을 참조하십시오.
+
+
+
+[[ontap-storage-settings]]
+== ONTAP 스토리지 설정
+
+ONTAP 스토리지와 ONTAP tools for VMware vSphere의 원활한 통합을 보장하려면 다음 설정을 고려하십시오.
+
+* 스토리지 연결에 파이버 채널(FC)을 사용하는 경우, ESXi 호스트를 SVM의 FC LIF에 연결하도록 FC 스위치의 영역 설정을 구성하십시오. https://docs.netapp.com/us-en/ontap/san-config/fibre-channel-fcoe-zoning-concept.html["ONTAP 시스템을 사용한 FC 및 FCoE 조닝에 대해 알아보기"]
+* ONTAP tools로 관리되는 SnapMirror 복제를 사용하려면 스토리지 관리자가 SnapMirror를 사용하기 전에 ONTAP에서 https://docs.netapp.com/us-en/ontap/peering/create-cluster-relationship-93-later-task.html["ONTAP 클러스터 피어 관계"] 및 https://docs.netapp.com/us-en/ontap/peering/create-intercluster-svm-peer-relationship-93-later-task.html["ONTAP 인터클러스터 SVM 피어 관계"]를 생성해야 합니다.
+

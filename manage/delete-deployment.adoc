@@ -1,0 +1,25 @@
+---
+permalink: manage/delete-deployment.html 
+sidebar: sidebar 
+keywords: ONTAP tools,Storage Replication Adapter 
+summary: VMware 배포를 위한 ONTAP tools for VMware에 전용 ONTAP 클러스터를 사용하는 경우 사용되지 않는 FlexVol 볼륨이 많이 생성됩니다. VMware vSphere용 ONTAP tools for VMware를 제거한 후 성능 저하를 방지하려면 FlexVol 볼륨을 삭제해야 합니다. 
+---
+= ONTAP tools 제거 후 FlexVol 볼륨 제거
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+VMware 배포를 위한 ONTAP tools for VMware에 전용 ONTAP 클러스터를 사용하는 경우 사용되지 않는 FlexVol 볼륨이 많이 생성됩니다. VMware vSphere용 ONTAP tools for VMware를 제거한 후 성능 저하를 방지하려면 FlexVol 볼륨을 삭제해야 합니다.
+
+.단계
+. ONTAP tools 관리 노드 VM에서 VMware vSphere용 ONTAP tools 배포 유형을 확인합니다. 다음 명령을 실행하여 배포 유형을 확인하십시오. _cat /opt/netapp/meta/ansible_vars.yaml | grep -i protocol_
++
+iSCSI 배포 환경이라면 igroup도 삭제해야 합니다.
+
+. FlexVol 볼륨 목록을 가져옵니다. _kubectl describe persistentvolumes | grep internalName | awk -F'=' '{print $2}'_
+. vCenter Server에서 VM을 제거합니다. 을(를) 참조하십시오. https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/vsphere-virtual-machine-administration-guide-8-0/managing-virtual-machinesvsphere-vm-admin/adding-and-removing-virtual-machinesvsphere-vm-admin.html#GUID-376174FE-F936-4BE4-B8C2-48EED42F110B-en["가상 머신 및 가상 머신 템플릿 제거 및 재등록"]
+. FlexVol 볼륨을 삭제합니다. 자세한 내용은 https://docs.netapp.com/us-en/ontap/volumes/delete-flexvol-task.html["FlexVol 볼륨 삭제"]을 참조하십시오. 볼륨을 삭제하려면 CLI 명령에 정확한 FlexVol 볼륨 이름을 입력하십시오.
+. iSCSI 배포 시 ONTAP 스토리지 시스템에서 SAN igroup을 삭제하십시오. 을(를) 참조하십시오. https://docs.netapp.com/us-en/ontap/san-admin/manage-san-initiators-task.html["SAN 이니시에이터 및 igroup 보기 및 관리"]
+

@@ -1,0 +1,22 @@
+---
+section: configure
+title: ONTAP tools for VMware vSphere 구성
+entries:
+- title: vCenter Server 인스턴스 추가
+  url: "/configure/add-vcenter.html"
+- title: VASA Provider를 vCenter Server에 등록합니다
+  url: "/configure/registration-process.html"
+- title: NFS VAAI 플러그인 설치
+  url: "/configure/install-nfs-vaai-plug-in.html"
+- title: ESXi 호스트 설정 구성
+  url: "/configure/configure-esx-server-multipath-and-timeout-settings.html"
+- title: ONTAP 사용자 역할 및 Privileges 구성
+  url: "/configure/configure-user-role-and-privileges.html"
+- title: 스토리지 백엔드 추가
+  url: "/configure/add-storage-backend.html"
+- title: vCenter Server 인스턴스에 스토리지 백엔드를 연결합니다.
+  url: "/configure/associate-storage-backend.html"
+- title: 네트워크 액세스 구성
+  url: "/configure/configure-network-access.html"
+- title: 데이터 저장소 생성
+  url: "/configure/create-datastore.html"

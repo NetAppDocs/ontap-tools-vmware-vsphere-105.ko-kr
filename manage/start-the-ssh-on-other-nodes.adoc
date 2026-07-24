@@ -1,0 +1,29 @@
+---
+permalink: manage/start-the-ssh-on-other-nodes.html 
+sidebar: sidebar 
+keywords:  
+summary: 업그레이드하기 전에 다른 노드에서 SSH를 시작해야 합니다. 
+---
+= 다른 ONTAP tools 노드에서 SSH를 시작하세요
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+업그레이드하기 전에 다른 노드에서 SSH를 시작해야 합니다.
+
+.시작하기 전에
+vCenter Server 인스턴스에 VASA 공급자 확장 기능을 활성화하십시오.
+
+.이 작업 정보
+업그레이드하기 전에 각 노드에서 이 절차를 반복하십시오.
+
+.단계
+. vCenter 서버에서 VASA Provider 콘솔을 엽니다.
+. 유지보수 사용자로 로그인합니다.
+. Enter `4`를 눌러 지원 및 진단을 선택합니다.
+. Enter `1`를 눌러 Access diagnostic shell을 선택합니다.
+. 진행하려면  `y`을(를) 입력하세요.
+. _sudo systemctl restart ssh_ 명령을 실행합니다.
+

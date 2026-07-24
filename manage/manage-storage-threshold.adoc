@@ -1,0 +1,21 @@
+---
+permalink: manage/manage-storage-threshold.html 
+sidebar: sidebar 
+keywords:  
+summary: vCenter Server에서 볼륨 및 총 용량이 특정 수준에 도달했을 때 알림을 받도록 임계값을 설정할 수 있습니다. 
+---
+= ONTAP tools에서 스토리지 임계값 관리
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+볼륨 및 총 용량이 특정 수준에 도달했을 때 vCenter Server에서 알림을 받도록 임계값을 설정할 수 있습니다.
+
+.단계:
+. vSphere 클라이언트에 로그인합니다.
+. 바로가기 페이지에서 플러그인 섹션 아래에 있는 *NetApp ONTAP tools*를 선택합니다.
+. ONTAP tools의 왼쪽 창에서 *설정* > *임계값 설정* > *편집*으로 이동합니다.
+. *임계값 편집* 창에서 *거의 가득 참* 및 *가득 참* 필드에 원하는 값을 입력하고 *저장*을 선택합니다. 임계값을 권장 기본값인 *거의 가득 참* 80, *가득 참* 90으로 복원할 수 있습니다.
+

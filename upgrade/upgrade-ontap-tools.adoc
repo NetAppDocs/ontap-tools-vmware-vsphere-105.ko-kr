@@ -1,0 +1,107 @@
+---
+permalink: upgrade/upgrade-ontap-tools.html 
+sidebar: sidebar 
+keywords: upgrade 
+summary: HA 구성과 비HA 구성 모두에서 업그레이드가 지원됩니다. 
+---
+= VMware vSphere 10.x용 ONTAP tools에서 10.5으로 업그레이드
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+ONTAP tools for VMware vSphere 10.3 또는 10.4에서 10.5로 업그레이드할 수 있습니다. 하지만 ONTAP tools 10.0, 10.1 또는 10.2에서 10.5로 업그레이드하려면 먼저 10.3 또는 10.4로 업그레이드한 후 10.5로 진행해야 합니다.
+
+[NOTE]
+====
+* ASA r2 시스템의 경우, 추가 스토리지 가용성 영역(SAZ)을 설정하기 전에 VMware vSphere용 ONTAP tools를 10.5로, ONTAP을 9.16.1로 업그레이드해야 합니다.
+* ONTAP tools for VMware vSphere 10.3 또는 10.4에서 10.5으로의 업그레이드가 실패하면 롤백할 수 없습니다. 설정을 복원하려면 낮은 RPO 또는 스냅샷 복구를 사용하십시오. ONTAP tools for VMware vSphere 10.2 이하 버전의 경우, 설정을 복원하려면 zero-RPO를 사용하십시오.
+
+
+====
+.시작하기 전에
+* 모든 노드가 활성화되어 있는지 확인하십시오.
+* ONTAP 시스템 인증서와 온보딩된 vCenter 인증서의 유효 기간이 최소 5일 이상인지 확인하십시오. 인증서가 더 빨리 만료되면 업그레이드가 실패합니다.
+* 모든 노드에 100GB 용량의 다섯 번째 디스크가 있는지 확인하십시오.
+* 노드 구성이 아래 표의 사양과 일치하는지 확인하십시오.
+
+
+|===
+| 배포 유형 | 노드당 CPU(Core) | 노드당 메모리(GB) | 노드당 디스크 공간(GB) | 총 CPU(코어) | 메모리(GB) | 총 디스크 공간(GB) 
+
+
+| 비HA 소형 | 9 | 18 | 350 | 9 | 18 | 350 
+
+
+| 비-HA 중간 | 13 | 26 | 350 | 13 | 26 | 350 
+
+
+| HA Small | 9 | 18 | 350 | 27 | 54 | 1050 
+
+
+| HA Medium | 13 | 26 | 350 | 39 | 78 | 1050 
+
+
+| HA Large | 17 | 34 | 350 | 51 | 102 | 1050 
+|===
+* CPU와 RAM에 대한 핫 플러그인이 활성화되어 있는지 확인하십시오.
+* 낮은 RPO 백업을 활성화하고 vCenter 클라이언트 인터페이스에 백업이 하나 이상 표시되는지 확인하십시오. 업그레이드 전에 백업 폴더를 다운로드하십시오.
+* 낮은 RPO 백업을 권장합니다. 하지만 비 HA 배포에서는 업그레이드 전에 ONTAP tools 가상 머신의 정지된 스냅샷을 생성할 수 있습니다.
++
+백업 및 복구에 대한 자세한 내용은 link:../manage/backup-settings.html["백업 설정 편집"] 및 link:../manage/recover-backup.html["ONTAP tools 설정 복구"]을 참조하십시오.
+
+
+
+.단계
+. ONTAP tools for VMware vSphere 업그레이드 ISO를 콘텐츠 라이브러리에 업로드합니다.
+. 기본 VM 페이지에서 *작업* > *설정 편집*을 선택합니다. 기본 VM 이름을 확인하려면 다음을 수행합니다.
++
+.. 모든 노드에서 진단 셸 활성화
+.. 다음 명령을 실행합니다.
+`grep sourceHost /opt/netapp/meta/ansible_vars.yaml`
+
+
+. 편집 설정 창의 *CD/DVD 드라이브* 필드에서 *콘텐츠 라이브러리 ISO 파일*을 선택하십시오.
+. ISO 파일을 선택하고, *CD/DVD 드라이브* 필드의 *연결됨* 확인란을 선택한 다음 *확인*을 클릭합니다.
+. vCenter 서버에서 ONTAP tools 콘솔을 엽니다.
+. 유지보수 사용자로 로그인합니다.
+. *2*를 입력하여 *System Configuration* 메뉴를 선택하십시오.
+. *6*을 입력하여 *업그레이드* 옵션을 선택합니다.
+. 메시지가 표시되면 vCenter 자격 증명을 제공하십시오. 이는 ONTAP tools가 호스팅되는 vCenter 인스턴스입니다.
++
+ONTAP 도구를 두 개의 vCenter Server 토폴로지(어플라이언스가 하나의 vCenter 인스턴스에서 호스팅되고 다른 인스턴스를 관리하는 경우)에서 사용하는 경우, ONTAP 도구를 호스팅하는 vCenter 인스턴스에 제한된 역할을 할당할 수 있습니다. OVF 템플릿 배포에 필요한 권한만 있는 전용 vCenter 사용자 및 역할을 생성할 수 있습니다. 자세한 내용은 link:../concepts/rbac-vcenter-use.html#vsphere-object-hierarchy["ONTAP tools for VMware vSphere 10에 포함된 역할"]에 나열된 역할을 참조하십시오.
+
++
+ONTAP tools로 관리할 vCenter 인스턴스의 경우, vCenter 사용자 계정에 관리자 권한이 있는지 확인하십시오.
+
++
+업그레이드 과정에서 온보딩된 스토리지 백엔드 인증서 중 SAN(Subject Alternative Name) 항목이 누락된 경우, 누락된 SAN을 나타내는 메시지가 표시됩니다. SAN 유효성 검사를 하지 않고 업그레이드를 진행하더라도 보안 위험이 발생할 수 있으므로 권장하지 않습니다.
+
+. 업그레이드 시 다음 작업이 자동으로 수행됩니다.
++
+.. 게이트웨이 인증서는 1년 유효기간으로 갱신됩니다. 기존 SRA 어댑터를 제거하고 새 10.5 어댑터를 업로드하면 SRA 인증서의 유효기간이 10년에서 1년으로 변경됩니다.
+.. 원격 플러그인이 업그레이드되었습니다.
+.. ONTAP 및 vCenter Server 인증서가 검증되어 ONTAP tools에 추가됩니다
+.. 백업이 활성화되었습니다.
+
+
+
+
+.다음 단계
+ONTAP tools for VMware vSphere 10.5으로 업그레이드한 후:
+
+* 시스템 알림을 모니터링하고 게이트웨이 인증서가 1년 후 만료되기 전에 갱신할 계획을 세우십시오.
+* ONTAP tools 10.4 또는 10.3 SRA 어댑터를 제거하고 10.5 SRA 어댑터 tar 파일을 업로드하십시오.
+* SRA 어댑터 tar 파일을 업로드한 후 설치 명령을 실행하십시오. 그런 다음 SRA 어댑터를 다시 스캔하여 VMware Site Recovery Storage Replication Adapters 페이지를 업데이트하십시오.
+
+
+업그레이드 후에는 다음을 수행할 수 있습니다.
+
+* 관리자 사용자 인터페이스에서 서비스 비활성화
+* 고가용성(HA) 구성이 아닌 상태에서 고가용성(HA) 구성으로 전환하기
+* 비HA 소규모 구성을 비HA 중규모로, 또는 HA 중규모 또는 대규모 구성으로 확장합니다.
+
+
+.관련 정보
+link:../migrate/migrate-to-latest-ontaptools.html["ONTAP tools for VMware vSphere 9.xx에서 10.5으로 마이그레이션"]

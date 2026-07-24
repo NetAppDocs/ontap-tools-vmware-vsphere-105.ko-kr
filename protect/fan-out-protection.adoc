@@ -1,0 +1,57 @@
+---
+permalink: protect/fan-out-protection.html 
+sidebar: sidebar 
+keywords:  
+summary: 팬아웃 보호 시나리오에서 일관성 그룹은 첫 번째 대상 ONTAP 클러스터의 동기 관계와 두 번째 대상 ONTAP 클러스터의 비동기 관계를 통해 이중으로 보호됩니다. 
+---
+= ONTAP 도구의 팬아웃 보호
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+팬아웃 보호 시나리오에서 일관성 그룹은 첫 번째 대상 ONTAP 클러스터에서는 동기 관계를, 두 번째 대상 ONTAP 클러스터에서는 비동기 관계를 통해 이중으로 보호됩니다. SnapMirror 활성 동기화 보호 워크플로(생성, 편집, 삭제)는 동기 보호를 유지합니다. VMware Live Site Recovery 어플라이언스 장애 조치 및 재보호 워크플로는 비동기 보호를 유지합니다.
+
+
+NOTE: SVM 사용자에 대해서는 팬아웃이 지원되지 않습니다.
+
+팬아웃 보호를 설정하려면 세 사이트 클러스터와 SVM을 피어링해야 합니다.
+
+예:
+
+|===
+
+
+| 만약에 | 그 다음에 
+
+
+ a| 
+* 소스 일관성 그룹은 클러스터 c1 및 SVM svm1에 있습니다.
+* 첫 번째 대상 일관성 그룹은 클러스터 c2와 SVM svm2에 있습니다.
+* 두 번째 대상 일관성 그룹은 클러스터 c3 및 SVM svm3에 있습니다.
+
+ a| 
+* 소스 ONTAP 클러스터의 클러스터 피어링은 (C1, C2) 및 (C1, C3)이 됩니다.
+* 첫 번째 대상 ONTAP 클러스터에서의 클러스터 피어링은 (C2, C1) 및 (C2, C3)이 될 것이며
+* 두 번째 대상 ONTAP 클러스터의 클러스터 피어링은 (C3, C1) 및 (C3, C2)가 됩니다.
+* 소스 SVM에 대한 SVM 피어링은 (svm1, svm2) 및 (svm1, svm3)이 됩니다.
+* 첫 번째 목적지 SVM에 대한 SVM 피어링은 (svm2, svm1) 및 (svm2, svm3)이 되고
+* 두 번째 대상 SVM에 대한 SVM 피어링은 (svm3, svm1) 및 (svm3, svm2)가 됩니다.
+
+
+|===
+다음 다이어그램은 팬아웃 보호 구성을 보여 줍니다. image:../media/fan-out-protection.png["팬아웃 보호 구성"] image:../media/fan-out-protection-relationship.png["팬아웃 보호 관계"]
+
+.단계
+. 새로운 임시 데이터 저장소를 선택하십시오. 단계별 보호를 위한 임시 데이터 저장소 선택 기준은 다음과 같습니다.
++
+** 보호 대상 호스트 클러스터에 자리 표시자 데이터 저장소를 배치하지 마십시오.
+** 호스트 클러스터에 자리 표시자 데이터 저장소를 포함해야 하는 경우 SnapMirror 활성 동기화 보호를 설정하기 전에 VMware Live Site Recovery 어플라이언스에 추가하십시오. 이렇게 설정하면 자리 표시자 데이터 저장소를 보호 대상에서 제외할 수 있습니다.
++
+자세한 내용은  https://techdocs.broadcom.com/us/en/vmware-cis/live-recovery/site-recovery-manager/8-8/site-recovery-manager-administration-8-8/about-placeholder-virtual-machines/configure-a-placeholder-datastore.html["자리 표시자 데이터 저장소 선택"]을(를) 참조하십시오.
+
+
+
+. link:../manage/edit-hostcluster-protection.html["보호된 호스트 클러스터 수정"]에 따라 호스트 클러스터 보호에 데이터 저장소를 추가하십시오. 비동기 및 동기 정책 유형을 모두 추가하십시오.
+

@@ -1,0 +1,35 @@
+---
+permalink: manage/storage-view-datastore.html 
+sidebar: sidebar 
+keywords: Remove vVol datastore 
+summary: ONTAP tools for VMware vSphere의 Configure 탭 아래에 있는 ONTAP 스토리지 보기에는 데이터 저장소 및 해당 볼륨과 관련된 데이터가 표시됩니다. 
+---
+= ONTAP tools의 데이터 저장소용 ONTAP 스토리지 뷰
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+ONTAP tools for VMware vSphere는 구성 탭에서 데이터스토어와 해당 볼륨의 ONTAP 스토리지 측면 보기를 표시합니다.
+
+.단계
+. vSphere 클라이언트에서 데이터스토어로 이동합니다.
+. 오른쪽 창에서 *구성* 탭을 선택합니다.
+. *NetApp ONTAP tools* > *ONTAP Storage*를 선택하십시오. 데이터스토어 유형에 따라 보기가 변경됩니다. 아래 표를 참조하십시오.
+
+
+|===
+
+
+| *데이터 저장소 유형* | *정보 제공 가능* 
+
+
+| NFS 데이터 저장소 | *Storage details* 페이지에는 스토리지 백엔드, 애그리게이트 및 볼륨 정보가 포함됩니다. *NFS details* 페이지에는 NFS 데이터스토어와 관련된 데이터가 포함됩니다. 
+
+
+| VMFS 데이터 저장소 | *스토리지 세부 정보* 페이지에는 스토리지 백엔드, 애그리게이트, 볼륨 및 스토리지 가용성 영역(SAZ) 세부 정보가 표시됩니다. *스토리지 유닛 세부 정보* 페이지에는 스토리지 유닛에 대한 세부 정보가 표시됩니다. 
+
+
+| vVols 데이터스토어 | 모든 볼륨 목록을 표시합니다. ONTAP 스토리지 창에서 스토리지를 확장하거나 제거할 수 있습니다. ONTAP tools는 ASA r2 시스템 기반 vVols 데이터스토어에 대해 이 보기를 지원하지 않습니다. 
+|===

@@ -1,0 +1,36 @@
+---
+permalink: manage/unmount-datastores-on-host.html 
+sidebar: sidebar 
+keywords:  
+summary: 데이터스토어 마운트 해제 작업은 ESXi 호스트에서 NFS 또는 VMFS 데이터스토어를 마운트 해제합니다. 데이터스토어 마운트 해제 작업은 ONTAP tools for VMware vSphere에서 검색하거나 관리하는 NFS 및 VMFS 데이터스토어에 대해 활성화됩니다. 
+---
+= ONTAP 도구에서 NFS 및 VMFS 데이터 저장소 마운트 해제
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+데이터스토어 마운트 해제 작업은 ESXi 호스트에서 NFS 또는 VMFS 데이터스토어를 제거합니다. 이 작업은 ONTAP tools for VMware vSphere에서 검색되거나 관리되는 데이터스토어에 사용할 수 있습니다.
+
+.단계
+. vSphere 클라이언트에 로그인합니다.
+. NFS 또는 VMFS 데이터스토어 개체를 마우스 오른쪽 버튼으로 클릭하고 *데이터스토어 마운트 해제*를 선택합니다.
++
+vSphere 클라이언트는 데이터스토어를 마운트하는 ESXi 호스트 목록을 표시하는 대화 상자를 엽니다. 보호된 데이터스토어에서 작업을 수행할 경우 화면에 경고 메시지가 표시됩니다.
+
+. 데이터스토어를 마운트 해제할 ESXi 호스트를 하나 이상 선택하십시오.
++
+모든 호스트에서 데이터 저장소를 마운트 해제할 수는 없습니다. 사용자 인터페이스에서는 대신 데이터 저장소 삭제 작업을 사용하도록 안내합니다.
+
+. *마운트 해제* 버튼을 선택합니다.
++
+데이터 저장소가 보호된 호스트 클러스터의 일부인 경우 경고 메시지가 표시됩니다.
+
+
+
+
+NOTE: 보호된 데이터 저장소가 마운트 해제되면 기존 보호 설정으로 인해 부분적인 보호만 적용될 수 있습니다. 완전한 보호를 활성화하려면 link:../manage/edit-hostcluster-protection.html["보호된 호스트 클러스터 수정"]을 참조하십시오.
+
+.다음 단계
+최근 작업 패널에서 진행 상황을 확인할 수 있습니다.

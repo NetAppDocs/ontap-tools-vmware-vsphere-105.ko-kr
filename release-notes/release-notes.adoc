@@ -1,0 +1,22 @@
+---
+permalink: release-notes/release-notes.html 
+sidebar: sidebar 
+keywords: release notes, ontap tools for VMware vSphere 
+summary: '이 ONTAP tools for VMware vSphere 릴리스에 대한 중요한 정보(새로운 기능 및 개선 사항, 해결된 문제, 알려진 문제, 주의 사항 및 제한 사항 포함)를 제공합니다.' 
+---
+= ONTAP tools 릴리스 노트
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+ONTAP tools for VMware vSphere 10.5에서 사용할 수 있는 새롭고 향상된 기능에 대해 알아보십시오.
+
+새로운 기능 및 개선 사항의 전체 목록은 xref:whats-new.adoc[ONTAP tools for VMware vSphere 10.5의 새로운 기능]을(를) 참조하십시오.
+
+최신 호환성 정보는 https://mysupport.netapp.com/matrix["NetApp 상호 운용성 매트릭스 도구"^]을 참조하십시오.
+
+ONTAP tools for VMware vSphere 9.12D1, 9.13D2 및 9.13P2 릴리스에서 ONTAP tools for VMware vSphere 10.5으로의 마이그레이션이 지원됩니다.
+
+자세한 내용은  https://library.netapp.com/ecm/ecm_download_file/ECMLP3358876["ONTAP tools for VMware vSphere 10.5 릴리스 노트"^]을 참조하십시오. 릴리스 노트에 액세스하려면 NetApp 계정으로 로그인하거나 새 계정을 만들어야 합니다.
