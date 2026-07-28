@@ -27,7 +27,7 @@ ONTAP tools for VMware vSphere는 컴퓨팅 전용(vMotion), 스토리지 전용
 
 가상 머신을 다른 FlexVol 볼륨으로 마이그레이션하면 시스템은 해당 볼륨의 메타데이터 파일을 가상 머신 정보로 업데이트합니다. 가상 머신을 다른 ESXi 호스트로 마이그레이션하되 스토리지는 동일하게 유지하는 경우, 기본 FlexVol 볼륨의 메타데이터 파일은 수정되지 않습니다.
 
-가상 머신 마이그레이션에 대한 자세한 내용은 Broadcom 설명서를 참조하십시오. https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/9-0/vcenter-and-host-management/migrating-virtual-machines-host-management.html["vSphere 가상 머신 마이그레이션"]
+가상 머신 마이그레이션에 대한 자세한 내용은 Broadcom 설명서를 참조하십시오: https://techdocs.broadcom.com/["Broadcom 기술 문서"^].
 
 
 
@@ -70,4 +70,4 @@ NOTE: 메모리 스냅샷은 실행 중인 메모리 상태를 캡처하고 가�
 
 ASA r2 스토리지 시스템에서 가상 머신 스냅샷의 동작은 다른 스토리지 유형과 다릅니다. 스냅샷은 읽기 전용입니다. 가상 머신을 시작하면 VASA Provider는 읽기 전용 스냅샷에서 LUN을 생성하고 IOPS를 활성화합니다. 가상 머신을 끄면 VASA Provider는 LUN을 삭제하고 IOPS를 비활성화합니다.
 
-가상 머신 스냅샷 관리에 대한 자세한 내용은 Broadcom 설명서 https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/9-0/vsphere-virtual-machine-administration/managing-virtual-machinesvsphere-vm-admin/using-snapshots-to-manage-virtual-machinesvsphere-vm-admin.html["스냅샷으로 가상 머신 관리"]를 참조하십시오.
+가상 머신 스냅샷 관리에 대한 자세한 내용은 Broadcom 설명서 https://techdocs.broadcom.com/["Broadcom 기술 문서"^]를 참조하십시오.

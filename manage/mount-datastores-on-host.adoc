@@ -14,7 +14,7 @@ summary: 데이터스토어를 마운트하면 추가 호스트에서 스토리�
 데이터스토어를 마운트하면 추가 호스트에서 스토리지에 액세스할 수 있습니다. VMware 환경에 호스트를 추가한 후 해당 호스트에 데이터스토어를 마운트할 수 있습니다.
 
 
-NOTE:  https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/9-0/use-quickstart-to-add---host-to-a-cluster.html["vSphere 클러스터에 ESX 호스트 추가 워크플로"]를 사용하여 새 ESXi 호스트를 추가할 때 예약된 호스트 검색이 완료될 때까지 기다린 후 ONTAP tools에 표시되도록 하십시오. 또는 NetApp ONTAP tools 개요 화면에서 수동으로 검색을 실행할 수 있습니다.
+NOTE:  https://techdocs.broadcom.com/["Broadcom 기술 문서"^]를 사용하여 새 ESXi 호스트를 추가할 때 예약된 호스트 검색이 완료될 때까지 기다린 후 ONTAP tools에 표시되도록 하십시오. 또는 NetApp ONTAP tools 개요 화면에서 수동으로 검색을 실행할 수 있습니다.
 
 .이 작업 정보
 * vSphere 클라이언트 버전 및 선택한 데이터스토어 유형에 따라 일부 마우스 오른쪽 클릭 작업이 비활성화되거나 사용할 수 없을 수 있습니다.

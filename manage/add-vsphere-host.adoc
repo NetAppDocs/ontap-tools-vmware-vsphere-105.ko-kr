@@ -14,7 +14,7 @@ summary: 새 VMware vSphere 호스트를 ONTAP tools for VMware vSphere에 추�
 새 VMware vSphere 호스트를 ONTAP tools for VMware vSphere에 추가하여 호스트의 데이터스토어를 관리하고 보호할 수 있습니다.
 
 .단계
-. 다음 페이지의 워크플로에 따라 VMware vSphere 클러스터에 호스트를 추가하십시오: https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/9-0/use-quickstart-to-add---host-to-a-cluster.html["빠른 시작 워크플로를 사용하여 ESX 호스트를 vSphere 클러스터에 추가하는 방법"]
+. 다음 페이지의 워크플로에 따라 VMware vSphere 클러스터에 호스트를 추가하십시오. https://techdocs.broadcom.com/["Broadcom 기술 문서"^]
 . 호스트를 추가한 후 ONTAP tools 메인 메뉴로 이동하여 개요 패널에서 *검색*을 선택합니다. 검색 프로세스가 완료될 때까지 기다립니다. 또는 예약된 호스트 검색이 완료될 때까지 기다릴 수도 있습니다.
 
 
